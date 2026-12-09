@@ -1,2 +1,3 @@
+/* File: app/(management)/management/page.tsx | Page for /management. */
 import { redirect } from 'next/navigation';
 export default function Page(){redirect('/management/dashboard');}

@@ -1,3 +1,4 @@
+/* File: components/layout/public-header.tsx | Displays the public navigation and login link. */
 'use client';
 import { loginLabel } from '@/lib/runtime';
 import Link from 'next/link';

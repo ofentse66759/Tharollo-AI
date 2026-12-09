@@ -1,3 +1,4 @@
+/* File: components/features/operations.tsx | Displays case queues, response tools and management analytics. */
 'use client';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';

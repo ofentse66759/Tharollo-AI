@@ -1,3 +1,4 @@
+/* File: components/features/student.tsx | Handles reporting, case tracking, notifications and support. */
 'use client';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';

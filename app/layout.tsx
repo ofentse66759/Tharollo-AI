@@ -1,3 +1,4 @@
+/* File: app/layout.tsx | Shared layout for /. */
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { AppProvider } from '@/components/layout/app-provider';

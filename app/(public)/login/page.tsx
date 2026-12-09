@@ -1,3 +1,4 @@
+/* File: app/(public)/login/page.tsx | Page for /login. */
 import { loginLabel } from '@/lib/runtime';
 import { Login } from '@/components/features/login';
 export function generateMetadata(){return {title:loginLabel};}

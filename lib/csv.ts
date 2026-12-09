@@ -1,3 +1,4 @@
+/* File: lib/csv.ts | Exports tabular data to CSV. */
 export function parseCsv(source: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [], cell = '', quoted = false;

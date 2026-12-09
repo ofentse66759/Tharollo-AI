@@ -1,3 +1,4 @@
+/* File: app/error.tsx | Error screen for this route group. */
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/core';

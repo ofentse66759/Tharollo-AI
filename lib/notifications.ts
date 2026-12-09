@@ -1,3 +1,4 @@
+/* File: lib/notifications.ts | Builds and scopes in-app notifications. */
 import type { Grievance, Notification, User } from '@/types';
 import { dateInput } from '@/lib/utils';
 export function deadlineNotices(cases:Grievance[],user:User|null):Notification[]{

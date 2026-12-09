@@ -1,3 +1,4 @@
+/* File: types/index.ts | Defines shared data types for reports, cases and workspaces. */
 export type Role = 'student' | 'src' | 'management' | 'sasria' | 'stakeholder' | 'admin';
 export type Provenance = 'Synthetic demo data' | 'Verified historical evidence' | 'Unverified/incomplete research record' | 'Planned functionality';
 export type Status = 'Submitted' | 'Acknowledged' | 'Under Review' | 'Assigned' | 'Awaiting Stakeholder Response' | 'Intervention Proposed' | 'Action in Progress' | 'Resolution Proposed' | 'Resolved' | 'Escalated' | 'Reopened';

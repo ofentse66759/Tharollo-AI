@@ -1,3 +1,4 @@
+/* File: app/(public)/page.tsx | Page for /. */
 import { ArrowRight, CheckCircle2, ClipboardList, Handshake, LockKeyhole, MessageSquareText } from 'lucide-react';
 import { Action, Badge, Card } from '@/components/ui/core';
 export function generateMetadata(){return {title:{absolute:'Tharollo AI | Listen. Connect. Resolve.'}};}

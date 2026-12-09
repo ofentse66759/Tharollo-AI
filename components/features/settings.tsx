@@ -1,3 +1,4 @@
+/* File: components/features/settings.tsx | Displays browser demo preferences. */
 'use client';
 import { useRouter } from 'next/navigation';
 import { Action, Button, Card, Field, PageTitle } from '@/components/ui/core';

@@ -1,3 +1,4 @@
+/* File: components/features/sasria.tsx | Displays aggregate collaborator insights and the cost simulator. */
 'use client';
 import { useState } from 'react';
 import { useApp } from '@/hooks/use-app';

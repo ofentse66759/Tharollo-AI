@@ -1,3 +1,4 @@
+/* File: components/features/login.tsx | Handles role selection and opens the selected workspace. */
 'use client';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';

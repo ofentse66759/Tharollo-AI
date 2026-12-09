@@ -1,3 +1,4 @@
+/* File: components/features/collaboration.tsx | Supports stakeholder coordination, meetings and SRC memorandums. */
 'use client';
 import { useState, type FormEvent } from 'react';
 import { Action, Badge, Button, Card, Empty, Field, PageTitle } from '@/components/ui/core';

@@ -1,3 +1,4 @@
+/* File: components/features/voice-dictation.tsx | Turns browser speech recognition results into editable report text. */
 'use client';
 
 import { Mic, Square } from 'lucide-react';

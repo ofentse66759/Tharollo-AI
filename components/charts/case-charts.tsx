@@ -1,3 +1,4 @@
+/* File: components/charts/case-charts.tsx | Renders charts and their readable values. */
 'use client';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Card, Empty } from '@/components/ui/core';

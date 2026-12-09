@@ -1,3 +1,4 @@
+/* File: services/index.ts | Provides demo sign-in, topic classification and service operations. */
 import { apiBaseUrl as base } from '@/lib/runtime';
 import type { Classification, HistoricalCase, ReportInput, Role, User } from '@/types';
 import { categories, confidentialCategories, evidence } from '@/data/reference';

@@ -1,3 +1,4 @@
+/* File: components/features/campus-directory.tsx | Displays universities and their campuses. */
 'use client';
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';

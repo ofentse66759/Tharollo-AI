@@ -1,3 +1,4 @@
+/* File: lib/priority.ts | Calculates case priority and overdue status. */
 import type { Grievance, Priority } from '@/types';
 import { elapsedDays, dateInput } from './utils';
 export function priorityFor(item: Grievance): { value: Priority; reasons: string[] } {

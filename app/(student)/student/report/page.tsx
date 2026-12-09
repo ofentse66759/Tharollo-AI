@@ -1,3 +1,4 @@
+/* File: app/(student)/student/report/page.tsx | Page for /student/report. */
 import { Suspense } from 'react';
 import { Report } from '@/components/features/student';
 export function generateMetadata(){return {title:"Report a concern"};}

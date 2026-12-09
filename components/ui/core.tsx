@@ -1,3 +1,4 @@
+/* File: components/ui/core.tsx | Provides shared UI components. */
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import { cva } from 'class-variance-authority';
 import Link from 'next/link';

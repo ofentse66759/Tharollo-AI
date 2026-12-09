@@ -1,3 +1,4 @@
+/* File: data/reference.ts | Defines shared categories, roles, universities and navigation. */
 import { campusDirectory } from './campuses';
 import type { FinancialLoss, HistoricalCase, Role, University } from '@/types';
 export const roleLabels: Record<Role,string> = {student:'Student',src:'SRC representative',management:'University management',sasria:'Sasria collaborator',stakeholder:'External stakeholder',admin:'System administrator'};

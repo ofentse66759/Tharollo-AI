@@ -1,3 +1,4 @@
+/* File: data/campuses.ts | Lists campus names and source references. */
 type CampusDirectoryEntry = { campuses: readonly [string, ...string[]]; source: string; note?: string };
 
 // University directories identify campuses differently from teaching sites and regional centres.

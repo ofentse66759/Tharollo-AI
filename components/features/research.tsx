@@ -1,3 +1,4 @@
+/* File: components/features/research.tsx | Displays research, dataset and evaluation screens. */
 'use client';
 import { useEffect, useState } from 'react';
 import { Action, Badge, Button, Card, Empty, Field, Metrics, PageTitle } from '@/components/ui/core';

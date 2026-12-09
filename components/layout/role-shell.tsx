@@ -1,3 +1,4 @@
+/* File: components/layout/role-shell.tsx | Provides the navigation and frame for role workspaces. */
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';

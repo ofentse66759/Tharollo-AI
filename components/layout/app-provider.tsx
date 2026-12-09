@@ -1,3 +1,4 @@
+/* File: components/layout/app-provider.tsx | Manages shared demo state and role-scoped views. */
 'use client';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { seedDemo } from '@/data/demo';

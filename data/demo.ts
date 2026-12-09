@@ -1,3 +1,4 @@
+/* File: data/demo.ts | Seeds fictional data for the demo. */
 import { categories, universities } from './reference';
 import type { DemoState, Grievance, Status } from '@/types';
 import { dateInput } from '@/lib/utils';
