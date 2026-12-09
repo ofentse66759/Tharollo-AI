@@ -33,9 +33,11 @@ async function request<T>(path:string,body:object):Promise<T>{
   if(!response.ok)throw Error('The connected service could not complete this request.');
   return response.json() as Promise<T>;
 }
-export const services:TharolloService=base?{
-  signIn:(role,organisation)=>request('/demo/session',{role,organisation}),
-  classify:text=>request('/classify',{text}),
-  findEvidence:categories=>request('/evidence/match',{categories}),
-  createReference:input=>request('/grievances',input),
-}:mock;
+// Only model inference is remote in this prototype. Demo identity, case
+// creation and curated research evidence remain in their existing local flows.
+export const services:TharolloService={
+  signIn:mock.signIn,
+  classify:text=>base?request('/classify',{text}):mock.classify(text),
+  findEvidence:mock.findEvidence,
+  createReference:mock.createReference,
+};

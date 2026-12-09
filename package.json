@@ -10,6 +10,7 @@
     "dev": "next dev --hostname 127.0.0.1 --port 4176",
     "build": "next build --turbopack",
     "start": "next start --hostname 127.0.0.1 --port 4176",
+    "dev:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\Tharollo_AI\\backend\\dev.ps1",
     "check": "tsc --noEmit",
     "evaluate:sasria": "node backend/scripts/evaluate_sasria.mjs",
     "reproduce:eda": "node backend/analytics/eda.mjs"
