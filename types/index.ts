@@ -1,0 +1,28 @@
+export type Role = 'student' | 'src' | 'management' | 'sasria' | 'stakeholder' | 'admin';
+export type Provenance = 'Synthetic demo data' | 'Verified historical evidence' | 'Unverified/incomplete research record' | 'Planned functionality';
+export type Status = 'Submitted' | 'Acknowledged' | 'Under Review' | 'Assigned' | 'Awaiting Stakeholder Response' | 'Intervention Proposed' | 'Action in Progress' | 'Resolution Proposed' | 'Resolved' | 'Escalated' | 'Reopened';
+export type Priority = 'Routine' | 'Priority review' | 'Urgent support';
+export interface User { id: string; name: string; role: Role; organisation?: string }
+export interface University { id: string; name: string; province: string; campus: string }
+export interface CaseAssignment { owner: string; department: string; due: string }
+export interface Commitment { id: string; description: string; owner: string; due: string; state: 'Promised' | 'Implemented' | 'Verified'; evidence?: string }
+export interface Intervention { id: string; text: string; rationale: string; verdict: 'Accepted' | 'Modified' | 'Rejected' }
+export interface CaseTimeline { id: string; at: string; author: string; text: string; public: boolean; status: Status }
+export interface Stakeholder { organisation: string; responsibility: string; acknowledged: boolean }
+export interface Grievance {
+  id: string; title: string; description: string; reporter: string; university: string; campus: string;
+  categories: string[]; created: string; status: Status; confidential: boolean; collective: boolean;
+  participants: string[]; privateNotes: Record<string,string>; assignment?: CaseAssignment; commitments: Commitment[];
+  updates: CaseTimeline[]; referrals: Stakeholder[]; interventions: Intervention[]; priorityOverride?: { value: Priority; reason: string };
+  attachment?: string; consent: boolean; channel: string; confirmedAt?: string; acknowledgementAt?: string;
+}
+export interface CollectiveGrievance extends Grievance { collective: true }
+export interface Notification { id: string; caseId?: string; title: string; text: string; at: string; to: Role; organisation?: string; readBy: string[] }
+export interface SourceEvidence { title: string; url: string; provenance: Provenance; limitations: string }
+export interface HistoricalCase { id: string; university: string; year: number; categories: string[]; summary: string; response: string; outcome: string; source: SourceEvidence }
+export interface FinancialLoss { university: string; province: string; year: number; amount: number | null; type: string; category: string; source: SourceEvidence }
+export interface Meeting { id: string; title: string; date: string; agenda: string; notes: string; role: Role; organisation?: string }
+export interface Preferences { sla: number; notifications: boolean; largeText: boolean }
+export interface DemoState { cases: Grievance[]; notifications: Notification[]; meetings: Meeting[]; nudges: string[]; preferences: Preferences }
+export interface ReportInput { title: string; description: string; university: string; campus: string; categories: string[]; confidential: boolean; collective: boolean; consent: boolean; channel: string; attachment?: string }
+export interface Classification { categories: string[]; stakeholders: string[]; pathway: string; question: string }

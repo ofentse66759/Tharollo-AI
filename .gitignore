@@ -22,3 +22,6 @@ frontend/gemini-platform.html
 frontend/index.before-nav-cleanup.html
 frontend/index.previous.html
 *.log
+.next/
+*.tsbuildinfo
+next-env.d.ts

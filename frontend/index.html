@@ -138,8 +138,8 @@ body{background:var(--paper);color:var(--ink)}.header{background:#f7f3fcf5;borde
 .nav-links .nav-action:hover{background:#eee5fa!important;color:#512492!important}
 .nav-links .nav-action[aria-current="location"]{background:#eee5fa!important;color:#512492!important;border-color:#dfcff2!important;box-shadow:inset 0 0 0 1px #dfcff2!important}
 /* Home stays neutral unless hovered */
-.nav-links a[href="#home"][aria-current="location"]{background:transparent!important;color:#40364e!important;border-color:transparent!important;box-shadow:none!important}
-.nav-links a[href="#home"]:hover{background:#eee5fa!important;color:#512492!important}
+.nav-links a[href="/#home"][aria-current="location"]{background:transparent!important;color:#40364e!important;border-color:transparent!important;box-shadow:none!important}
+.nav-links a[href="/#home"]:hover{background:#eee5fa!important;color:#512492!important}
 /* Collaboration page: one clear destination and balanced, readable panels */
 .planner-section .section-head{max-width:100%;padding:26px 30px;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:1fr minmax(280px,.8fr);align-items:center;gap:30px}
 .planner-section .section-head .eyebrow{grid-column:1/-1;margin-bottom:-18px}.planner-section .section-head h2{font-size:clamp(30px,3.4vw,42px);margin:0}.planner-section .section-head p{font-size:16px;line-height:1.7;color:#554a63}
@@ -154,23 +154,23 @@ body{background:var(--paper);color:var(--ink)}.header{background:#f7f3fcf5;borde
 .planner-dark #planDays{accent-color:#7136c7}.planner-dark select{font-size:15px;min-height:48px}
 @media(max-width:760px){.planner-section .section-head{display:block;padding:21px}.planner-section .section-head .eyebrow{margin-bottom:12px}.planner-section .section-head h2{font-size:30px}.planner-section .section-head p{font-size:15px;margin-top:10px}.planner-banner{padding:18px}.planner-banner h3{font-size:19px}.planner-badge{display:block;text-align:left;margin-top:8px}}
 /* Keep the top navigation highlight synchronized with the visible section */
-.nav-links a[aria-current="location"]:not([href="#home"]){background:#6330ae!important;color:#fff!important;border-color:#6330ae!important;box-shadow:0 4px 12px rgba(63,30,114,.18)!important}
-.nav-links a[aria-current="location"]:not([href="#home"]):hover{background:#4e238e!important;color:#fff!important}
-.nav-links a[href="#home"][aria-current="location"]{background:transparent!important;color:#40364e!important;border-color:transparent!important;box-shadow:none!important}
+.nav-links a[aria-current="location"]:not([href="/#home"]){background:#6330ae!important;color:#fff!important;border-color:#6330ae!important;box-shadow:0 4px 12px rgba(63,30,114,.18)!important}
+.nav-links a[aria-current="location"]:not([href="/#home"]):hover{background:#4e238e!important;color:#fff!important}
+.nav-links a[href="/#home"][aria-current="location"]{background:transparent!important;color:#40364e!important;border-color:transparent!important;box-shadow:none!important}
 /* Transparent top navigation while scrolling */
 .header{background:transparent!important;backdrop-filter:none!important;border-bottom-color:transparent!important}
 .nav-links{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 .nav-links a,.nav-links .nav-action{background:transparent!important;color:#40364e!important;border:0!important;box-shadow:none!important}
 .nav-links a:hover,.nav-links .nav-action:hover{background:transparent!important;color:#6330ae!important;text-decoration:underline;text-underline-offset:6px}
-.nav-links a[aria-current="location"]:not([href="#home"]){background:transparent!important;color:#6330ae!important;box-shadow:none!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.nav-links a[aria-current="location"]:not([href="#home"]):hover{background:transparent!important;color:#4e238e!important}
+.nav-links a[aria-current="location"]:not([href="/#home"]){background:transparent!important;color:#6330ae!important;box-shadow:none!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nav-links a[aria-current="location"]:not([href="/#home"]):hover{background:transparent!important;color:#4e238e!important}
 /* Divider under the transparent sticky navigation */
 .header{border-bottom:1px solid rgba(98,86,111,.22)!important}
 /* Full-width, photo-led homepage inspired by the reference layout */
 .hero#home{min-height:min(790px,calc(100svh - 86px));padding:76px 0 92px;display:flex;align-items:center;color:#fff;background-color:#182b43;background-image:linear-gradient(90deg,rgba(12,29,49,.94) 0%,rgba(18,38,62,.82) 42%,rgba(17,36,57,.42) 100%),linear-gradient(0deg,rgba(12,29,49,.58),transparent 55%),url("https://images.unsplash.com/photo-1758270705317-3ef6142d306f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=2400");background-size:cover;background-position:center 48%;overflow:hidden}
-.hero#home:after{display:none}.hero#home .hero-grid{width:min(1160px,calc(100% - 48px));grid-template-columns:minmax(0,760px);gap:0}.hero#home .hero-grid>div:first-child{position:relative;z-index:1}.hero#home .hero .eyebrow,.hero#home .eyebrow{color:#e0cafa;font-size:13px;letter-spacing:1.3px}.hero#home .eyebrow:before{background:#c39beb}.hero#home h1{max-width:760px;margin:18px 0 24px;color:#fff;font:500 clamp(54px,7.5vw,96px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-3.4px}.hero#home h1 span{color:#e6d7fb;font-style:italic}.hero#home .hero-copy{max-width:660px;color:#f0edf6;font-size:21px;line-height:1.65}.hero#home .hero-actions{gap:14px;margin-top:31px}.hero#home .btn{min-height:58px;padding:15px 24px;border-radius:999px;font-size:16px}.hero#home .btn-primary{background:#6330ae;color:#fff;box-shadow:0 10px 28px rgba(22,11,40,.24)}.hero#home .btn-primary:hover{background:#7745c5}.hero#home .btn-soft{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.58);color:#fff;backdrop-filter:blur(4px)}.hero#home .btn-soft:hover{background:rgba(255,255,255,.16)}.hero#home .hero-caption{margin-top:22px;color:#e4dcec;font:12px/1.6 var(--sans);letter-spacing:.35px}.hero#home .journey-card{display:none}
-.header.over-hero .brand-title,.header.over-hero .brand-sub,.header.over-hero .nav-links a{color:#fff!important}.header.over-hero .nav-links a[aria-current="location"]:not([href="#home"]){color:#ead9ff!important}.header.over-hero .brand-mark{background:#6330ae}
-@media(max-width:760px){.hero#home{min-height:calc(100svh - 120px);padding:60px 0 74px;background-position:58% center}.hero#home .hero-grid{width:calc(100% - 36px)}.hero#home h1{font-size:clamp(48px,13vw,68px);letter-spacing:-2px}.hero#home .hero-copy{font-size:17px;line-height:1.65}.hero#home .hero-actions{align-items:stretch;flex-direction:column;max-width:320px}.hero#home .btn{justify-content:center;min-height:54px}.hero#home .hero-caption{font-size:11px}.header.over-hero .nav-links{background:transparent!important}}
+.hero#home:after{display:none}.hero#home .hero-grid{width:min(1160px,calc(100% - 48px));grid-template-columns:minmax(0,760px);gap:0}.hero#home .hero-grid>div:first-child{position:relative;z-index:1}.hero#home .hero .eyebrow,.hero#home .eyebrow{color:#e0cafa;font-size:13px;letter-spacing:1.3px}.hero#home .eyebrow:before{background:#c39beb}.hero#home h1{max-width:760px;margin:18px 0 24px;color:#fff;font:700 clamp(30px,7.5vw,56px)/1.15 Arial,sans-serif;letter-spacing:normal;text-wrap:balance}.hero#home .hero-copy{max-width:660px;color:#f0edf6;font-size:21px;line-height:1.65}.hero#home .hero-actions{gap:14px;margin-top:31px}.hero#home .btn{min-height:58px;padding:15px 24px;border-radius:999px;font-size:16px}.hero#home .btn-primary{background:#6330ae;color:#fff;box-shadow:0 10px 28px rgba(22,11,40,.24)}.hero#home .btn-primary:hover{background:#7745c5}.hero#home .btn-soft{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.58);color:#fff;backdrop-filter:blur(4px)}.hero#home .btn-soft:hover{background:rgba(255,255,255,.16)}.hero#home .hero-caption{margin-top:22px;color:#e4dcec;font:12px/1.6 var(--sans);letter-spacing:.35px}.hero#home .journey-card{display:none}
+.header.over-hero .brand-title,.header.over-hero .brand-sub,.header.over-hero .nav-links a{color:#fff!important}.header.over-hero .nav-links a[aria-current="location"]:not([href="/#home"]){color:#ead9ff!important}.header.over-hero .brand-mark{background:#6330ae}
+@media(max-width:760px){.hero#home{min-height:calc(100svh - 120px);padding:60px 0 74px;background-position:58% center}.hero#home .hero-grid{width:calc(100% - 36px)}.hero#home .hero-copy{font-size:17px;line-height:1.65}.hero#home .hero-actions{align-items:stretch;flex-direction:column;max-width:320px}.hero#home .btn{justify-content:center;min-height:54px}.hero#home .hero-caption{font-size:11px}.header.over-hero .nav-links{background:transparent!important}}
 /* Refined footer with clear grouping and consistent branding */
 .footer{padding:44px 0 20px}
 .footer-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:52px;align-items:start;padding-bottom:32px}
@@ -190,28 +190,462 @@ body{background:var(--paper);color:var(--ink)}.header{background:#f7f3fcf5;borde
 .header.is-scrolled .brand-title,.header.is-scrolled .brand-sub,.header.is-scrolled .nav-links a{color:#f7f3fc!important}
 .header.is-scrolled .brand-mark{background:#7136c7!important;color:#fff!important}
 .header.is-scrolled .nav-links a:hover{color:#e0cafa!important}
-.header.is-scrolled .nav-links a[aria-current="location"]:not([href="#home"]){color:#e0cafa!important}
+.header.is-scrolled .nav-links a[aria-current="location"]:not([href="/#home"]){color:#e0cafa!important}
 /* Closing call-to-action: readable light panel above the deep-purple footer */
 .closing{background:#f1eafa!important;border-top:1px solid #e1d6ef!important;color:#261b35!important;padding:64px 0}
 .closing .eyebrow{color:#6330ae!important}.closing .eyebrow:before{background:#9a70cf!important}
 .closing h2{color:#261b35!important}.closing h2 span{color:#6330ae!important}
 .closing p{color:#51465f!important;font-size:16px;line-height:1.7}</style>
+<style>
+
+:root{--dash-bg:#f2f5fa;--surface:#fff;--surface-subtle:#f7f9fd;--navy:#0f2747;--blue:#2563eb;--link:#1d4ed8;--text:#0f2747;--muted-dash:#47566e;--edge:#dce4ee;--tint:#eaf1ff;--done:#087052;--done-bg:#e4f6ee;--pending:#775000;--pending-bg:#fff2d6;--urgent:#a7241d;--urgent-bg:#ffecea;--focus:#2563eb}
+html[data-theme="dark"]{color-scheme:dark;--dash-bg:#101a2b;--surface:#16243a;--surface-subtle:#1b2b44;--text:#edf4ff;--muted-dash:#b8c8de;--edge:#384b67;--tint:#233a5d;--link:#adcbff;--done:#9ce4c8;--done-bg:#173d36;--pending:#ffdb8c;--pending-bg:#46381e;--urgent:#ffbab4;--urgent-bg:#501f24;--focus:#adcbff}
+#platform.dashboard{--sans:Inter,system-ui,sans-serif;--display:var(--sans);--mono:var(--sans);--green:var(--link);--green-soft:var(--tint);--ink:var(--text);--line:var(--edge);--muted:var(--muted-dash);background:var(--dash-bg)!important;color:var(--text);padding:0!important;font:14px/1.55 var(--sans);border:0;scroll-margin:0}
+.dashboard *{min-width:0}
+.dashboard-shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100svh;max-width:1800px;margin:auto}
+.dashboard-sidebar{background:var(--navy);color:#fff;padding:28px 16px;display:flex;flex-direction:column;gap:20px}
+.dashboard-brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:750;text-decoration:none;padding:0 6px}
+.dashboard-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;flex:none}
+.dashboard .switch-card{display:grid;gap:7px;padding:12px;background:#1b3658;border:1px solid #395373;border-radius:12px}
+.dashboard .switch-card label{font-size:11px;font-weight:700;color:#e1eaff}
+.dashboard #roleSelect{background:#fff!important;color:#0f2747!important;border:1px solid #9cb0cb;min-height:40px;width:100%;font-size:13px;border-radius:8px}
+.dashboard #roleDescription{margin:0;background:transparent;color:#d3e1f4;padding:0 6px;font-size:12px}
+.dashboard #roleDescription p{margin:0;color:inherit;font-size:inherit}
+.dashboard-nav,.dashboard #roleTabs{display:grid;gap:5px}
+.dashboard-nav a,.dashboard #roleTabs button{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;color:#e2ebfa;font:600 13px/1.3 var(--sans);text-decoration:none;background:transparent;white-space:normal}
+.dashboard-nav a:hover,.dashboard #roleTabs button:hover{background:#233f62;color:white}
+.dashboard-nav a[aria-current],.dashboard #roleTabs button.active{background:#2563eb;color:white}
+.dashboard svg{display:block;flex:none}
+.dashboard-sidebar .muted{color:#d3e1f4;font-size:12px;padding:0 6px}
+.dashboard #resetData{align-self:flex-start}
+.dashboard-main{padding:28px clamp(16px,2.3vw,36px) 40px}
+.dashboard-header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:16px}
+.dashboard-header #dashboardTitle{color:var(--text);font:750 clamp(24px,3vw,34px)/1.15 var(--sans);margin:0 0 4px;letter-spacing:-.04em}
+.dashboard time,.dashboard .muted{color:var(--muted-dash)}
+.dashboard-sidebar .muted{color:#d3e1f4}
+.dashboard-tools{display:flex;align-items:center;gap:8px}
+.dashboard-search{display:flex;align-items:center;gap:8px;background:var(--surface);color:var(--muted-dash);border:1px solid var(--edge);border-radius:9px;padding:0 10px}
+.dashboard-search input{border:0;background:transparent;color:var(--text);width:min(18vw,210px);min-height:42px}
+.dashboard-search input::placeholder{color:var(--muted-dash)}
+.dashboard .icon-button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);position:relative}
+.dashboard .icon-button[data-count]:after{content:attr(data-count);position:absolute;right:-5px;top:-5px;background:var(--blue);color:white;border-radius:12px;font:700 10px var(--sans);padding:3px 5px}
+.dashboard .privacy-warning{background:var(--tint);border:1px solid var(--edge);color:var(--text);border-radius:10px;font-size:12px;padding:10px 13px;margin-bottom:16px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,290px);gap:18px;align-items:start}
+.dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.dashboard .dashboard-card,.dashboard #roleView .view-card{background:var(--surface)!important;color:var(--text);border:1px solid var(--edge)!important;border-radius:14px;padding:16px;box-shadow:0 2px 4px #0f274707}
+.dashboard-metric{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;gap:6px}
+.dashboard-metric span{font-size:12px;color:var(--muted-dash);font-weight:600}
+.dashboard-metric b{grid-column:1/-1;font-size:26px;line-height:1.1;letter-spacing:-.035em}
+.dashboard-metric small{grid-column:1/-1;color:var(--muted-dash);font-size:11px}
+.dashboard-metric i{color:var(--link);background:var(--tint);display:grid;place-items:center;width:30px;height:30px;border-radius:8px}
+.dashboard-donuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.dashboard-donut{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dashboard-donut h3,.dashboard-rail h3{color:var(--text);font-size:15px;margin:0 0 4px;letter-spacing:-.01em}
+.dashboard-donut p,.dashboard-rail p{color:var(--muted-dash);margin:0;font-size:12px}
+.dashboard-donut svg{width:85px;max-width:42%;overflow:visible}
+.dashboard-donut circle{fill:none;stroke-width:9;stroke:var(--edge)}
+.dashboard-donut .progress{stroke:var(--blue);stroke-linecap:round}
+.dashboard-donut .complete{stroke:var(--done)}
+.dashboard-donut text{fill:var(--text);font-size:19px;font-weight:750}
+.dashboard-rail{display:grid;gap:12px}
+.dashboard-rail ul{margin:8px 0 0;padding:0;list-style:none}
+.dashboard-rail li{border-top:1px solid var(--edge);padding:9px 0;overflow-wrap:anywhere}
+.dashboard-rail li:last-child{padding-bottom:0}
+.dashboard-rail li b{display:block;font-size:12px}
+.dashboard-rail li time,.dashboard-rail li span{font-size:12px;color:var(--muted-dash)}
+.dashboard-rail .late{color:var(--urgent)}
+.dashboard #roleView .view-card{margin:0 0 14px}
+.dashboard #roleView .view-card h3,.dashboard #roleView .case-title,.dashboard #roleView h4{color:var(--text);font-size:16px}
+.dashboard #roleView .view-hint,.dashboard #roleView .case-meta,.dashboard #roleView .case-description,.dashboard #roleView .case-foot,.dashboard #roleView .timeline-row,.dashboard #roleView .timeline-row small,.dashboard #roleView .field label,.dashboard #roleView .check-row,.dashboard #roleView .intake-copy p,.dashboard #roleView .intake-copy small,.dashboard #roleView .intake-benefits>div{color:var(--muted-dash);font-size:13px}
+.dashboard #roleView .view-card-head{border-bottom:1px solid var(--edge);padding-bottom:12px}
+.dashboard #roleView .case-card{background:var(--surface-subtle);border:1px solid var(--edge);padding:14px;border-radius:11px;overflow-wrap:anywhere}
+.dashboard #roleView .case-foot,.dashboard #roleView .management-form,.dashboard #roleView .timeline-list{border-color:var(--edge)}
+.dashboard #roleView .case-updates summary,.dashboard #roleView .intake-kicker{color:var(--link);font-size:13px}
+.dashboard #roleView .intake-benefits{background:var(--surface-subtle);border:1px solid var(--edge)}
+.dashboard #roleView .metric,.dashboard #roleView .comment,.dashboard #roleView .classifier-note,.dashboard #roleView .success-message,.dashboard #roleView .benefit-kicker,.dashboard #roleView .intake-benefits b{background:var(--tint);border-color:var(--edge);color:var(--text)}
+.dashboard #roleView .metric span,.dashboard #roleView .comment small{color:var(--muted-dash)}
+.dashboard #roleView .status,.dashboard #roleView .pill{background:var(--tint);color:var(--link);font-size:11px;white-space:normal;text-align:center}
+.dashboard #roleView .status[data-tone="done"]{background:var(--done-bg);color:var(--done)}
+.dashboard #roleView .status[data-tone="pending"]{background:var(--pending-bg);color:var(--pending)}
+.dashboard #roleView :is(input:not([type=checkbox]),select,textarea){background:var(--surface);color:var(--text);border:1px solid var(--edge);font-size:14px}
+.dashboard #roleView :is(input,textarea)::placeholder{color:var(--muted-dash)}
+.dashboard :is(.btn-primary,.mini-button.primary){background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+.dashboard .mini-button{background:var(--surface);color:var(--link);border:1px solid var(--edge);font-size:12px}
+.dashboard :focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+.dashboard-sidebar :focus-visible{outline-color:#adcbff!important}
+.dashboard [hidden]{display:none!important}
+.dashboard #searchStatus{margin:0;color:var(--muted-dash);font-size:12px}
+@media(max-width:1200px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}.dashboard-rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:960px){.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-shell{grid-template-columns:195px minmax(0,1fr)}}
+@media(max-width:730px){.dashboard-shell{display:block}.dashboard-sidebar{padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.dashboard-nav,.dashboard #roleTabs{display:flex;flex-wrap:wrap;grid-column:1/-1}.dashboard #roleDescription,.dashboard-sidebar .muted{display:none}.dashboard #resetData{grid-column:1/-1;justify-self:start}.dashboard-header{align-items:flex-start;flex-direction:column;gap:12px}.dashboard-search input{width:min(52vw,260px)}.dashboard-rail{grid-template-columns:1fr}}
+@media(max-width:430px){.dashboard-sidebar{grid-template-columns:1fr}.dashboard-donuts{grid-template-columns:1fr}.dashboard-metric{grid-template-columns:1fr}.dashboard-metric i{display:none}}
+html[data-theme="dark"] body{background:var(--dash-bg);color:var(--text)}
+html[data-theme="dark"] :is(.challenge,.roles,.content,.closing,.success-band,.planner-section){background:var(--dash-bg)!important;color:var(--text)!important;border-color:var(--edge)!important}
+html[data-theme="dark"] :is(.challenge-card,.step,.role-card,.privacy-panel,.planner-card,.planner-banner,.planner-evidence,.planner-recipient,.planner-stat){background:var(--surface)!important;color:var(--text)!important;border-color:var(--edge)!important}
+html[data-theme="dark"] :is(.section-head,.step,.role-card,.privacy-panel,.closing,.planner-card,.planner-banner,.success-band) :is(p,li,h2,h3,small,span,label,.eyebrow,.panel-note,.planner-disclosure,.planner-draft-status,.planner-badge){color:var(--text)!important}
+
+</style>
+<style>
+
+/* Role workspaces share controls while management has the full dashboard. */
+#platform.dashboard{scroll-margin-top:74px}
+.dashboard-nav .workspace-link{display:none}
+.dashboard[data-role]:not([data-role="management"]) .dashboard-shell{display:block;max-width:1040px;min-height:0}
+.dashboard[data-role]:not([data-role="management"]) .dashboard-sidebar{display:flex;flex-flow:row wrap;align-items:center;gap:10px 16px;padding:14px clamp(16px,2.3vw,36px);border-radius:0 0 12px 12px}
+.dashboard[data-role]:not([data-role="management"]) :is(.dashboard-brand,.dashboard-nav,.dashboard-sidebar .muted){display:none}
+.dashboard[data-role]:not([data-role="management"]) .switch-card{min-width:min(230px,100%)}
+.dashboard[data-role]:not([data-role="management"]) #roleDescription{display:none}
+.dashboard[data-role]:not([data-role="management"]) #roleTabs{display:flex;flex-wrap:wrap;align-self:center}
+.dashboard[data-role]:not([data-role="management"]) #resetData{margin-left:auto;align-self:center}
+.dashboard[data-role]:not([data-role="management"]) .dashboard-grid{grid-template-columns:minmax(0,1fr)}
+.dashboard[data-role]:not([data-role="management"]) .dashboard-rail{grid-template-columns:1fr}
+.dashboard[data-role="student"] .dashboard-main{max-width:960px;margin:auto}
+.dashboard[data-role="student"] #roleView .student-intake{background:var(--tint)!important}
+.dashboard[data-role="student"] #roleView .intake-benefits{background:var(--surface)}
+.dashboard #roleView .case-card .timeline-row i{background:var(--blue)}
+.dashboard #roleView .bar i{background:var(--blue)}
+@media(max-width:730px){
+  .dashboard[data-role="management"] .dashboard-sidebar{display:flex;flex-wrap:wrap;align-items:center}
+  .dashboard[data-role="management"] .dashboard-nav{flex-basis:100%;flex-wrap:nowrap;overflow:auto;padding:3px}
+  .dashboard[data-role="management"] .dashboard-nav a{flex:none}
+  .dashboard #roleView .view-card-head{flex-wrap:wrap}
+  .dashboard[data-role]:not([data-role="management"]) #resetData{margin-left:0}
+}
+
+</style>
+<style>
+.dashboard[data-role="student"] .dashboard-main{max-width:760px}
+.dashboard[data-role="student"] .dashboard-sidebar{align-items:end}
+.dashboard[data-role="student"] #roleTabs{align-self:end}
+.dashboard[data-role="student"] .dashboard-header{margin-bottom:10px}
+.dashboard[data-role="student"] .dashboard-header #dashboardTitle{margin:0}
+.dashboard[data-role="student"] .privacy-warning{font-size:12px;padding:8px 11px}
+.dashboard[data-role="student"] #roleView .student-intake{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px}
+.dashboard[data-role="student"] #roleView .student-intake p{margin:5px 0 0}
+.dashboard[data-role="student"] #roleView .student-intake .btn{flex:none}
+.dashboard[data-role="student"] .student-case details{margin-top:9px}
+.dashboard[data-role="student"] .student-options{grid-column:1/-1;border:1px solid var(--edge);border-radius:9px;padding:10px 12px}
+.dashboard[data-role="student"] .student-options summary{color:var(--link);cursor:pointer;font-weight:650}
+.dashboard[data-role="student"] .student-options .field{margin-top:11px}
+@media(max-width:540px){
+  .dashboard[data-role="student"] .dashboard-header{flex-direction:row;align-items:center}
+  .dashboard[data-role="student"] #roleView .student-intake{align-items:stretch;flex-direction:column}
+  .dashboard[data-role="student"] #roleView .student-intake .btn{align-self:start}
+}
+</style>
+<style>
+[hidden]{display:none!important}
+html[data-screen="portal"] .header,html[data-screen="portal"] .footer{display:none}
+html[data-screen="portal"] body{background:var(--dash-bg)}
+#platform.dashboard{scroll-margin-top:0}
+.dashboard-shell{min-height:100svh}
+.dashboard #roleTabs a{display:flex;gap:9px;align-items:center;padding:10px;border-radius:8px;color:#e2ebfa;text-decoration:none;font-weight:650;font-size:13px}
+.dashboard #roleTabs a:hover{background:#284563;color:#fff}.dashboard #roleTabs a[aria-current="page"]{background:#2563eb;color:#fff}
+.dashboard .demo-tools{color:#e2ebfa;font-size:12px}.dashboard[data-role]:not([data-role="management"]) .dashboard-brand{display:flex}.dashboard[data-role]:not([data-role="management"]) #roleTabs{flex:1 1 100%}
+.dashboard .demo-tools summary{cursor:pointer}
+.dashboard .demo-tools button{margin-top:8px}
+.dashboard[data-role="student"] .dashboard-sidebar{gap:12px}
+.dashboard[data-role="student"] .dashboard-grid{display:block}
+.dashboard[data-role="student"] .dashboard-rail:not([hidden]){margin-top:12px}
+.portal-welcome{margin:0 0 18px}
+.portal-welcome p,.portal-action p,.portal-help-card p{color:var(--muted-dash);margin:0}
+.portal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dashboard a.portal-action{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:20px;text-decoration:none}
+.dashboard a.portal-action:hover{border-color:var(--blue)!important}
+.portal-action h3{font-size:17px;margin:0;color:var(--text)}
+.portal-action-icon{background:var(--tint);color:var(--link);padding:9px;border-radius:9px;margin-bottom:4px}
+.portal-action-link{padding-top:10px;color:var(--link);font-weight:700}
+.portal-help a{color:var(--link)}
+.portal-help-card :is(p,ol){margin:0 0 14px;color:var(--muted-dash)}
+.dashboard #collaboration{padding:0!important;background:transparent!important;border:0}
+.dashboard #collaboration .wrap{width:100%}
+.dashboard #collaboration .section-head{display:none}
+.dashboard #collaboration :is(.planner-banner,.planner-card,.planner-evidence,.planner-stat,.planner-recipient){background:var(--surface)!important;color:var(--text)!important;border-color:var(--edge)!important}
+.dashboard #collaboration :is(p,.planner-disclosure,.planner-badge,.planner-draft-status,.planner-stat span,.planner-stat b,.planner-card label){color:var(--text)!important}
+@media(max-width:540px){.portal-actions{grid-template-columns:1fr}.dashboard #roleTabs a{padding:8px}.dashboard .demo-tools{align-self:center}}
+</style>
+<style>
+.student-feature{--campus-photo:url("https://images.unsplash.com/photo-1758270705317-3ef6142d306f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=82&w=2400")}
+
+/* Student overview */
+.dashboard[data-role="student"] .dashboard-main{width:100%;max-width:1040px;padding-top:22px}
+.dashboard[data-role="student"] .dashboard-header #dashboardTitle{font-size:24px;letter-spacing:-.03em}
+.dashboard[data-role="student"] .dashboard-sidebar{padding-top:12px;padding-bottom:10px;gap:9px 16px;align-items:center}
+#platform.dashboard .dashboard-brand{display:flex}
+#platform.dashboard[data-role="student"] .dashboard-brand{order:0}
+.dashboard[data-role="student"] .switch-card{order:1}
+.dashboard[data-role="student"] .demo-tools{order:2}
+.dashboard[data-role="student"] #roleTabs{order:3}
+.dashboard[data-role="student"] .dashboard-sidebar .switch-card{min-width:155px;padding:7px 9px;gap:4px;margin-left:auto}
+.dashboard[data-role="student"] .dashboard-sidebar #roleSelect{min-height:32px}
+.dashboard[data-role="student"] #roleTabs{border-top:1px solid #375070;padding-top:6px}
+.dashboard[data-role="student"] .demo-tools{align-self:center}
+.dashboard[data-role="student"] .privacy-warning{margin-bottom:12px}
+.student-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:244px;border-radius:15px;color:#fff;background:#0f2747}
+.student-feature::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,#0f2747 0%,#0f2747 38%,#0f2747e8 55%,#0f274755 100%),var(--campus-photo);background-size:cover;background-position:center,center 42%}
+.student-feature-copy{padding:clamp(21px,3vw,30px);max-width:600px}
+.student-feature h2{font:750 clamp(30px,4.2vw,50px)/1.02 var(--sans);letter-spacing:-.05em;color:#fff;margin:0 0 12px}
+.student-feature p{font-size:14px;color:#edf4ff;max-width:43ch;margin:0}
+.student-feature-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;margin-top:18px}
+.student-feature .btn{min-height:44px;padding:10px 16px;border-radius:9px;font-size:14px}
+.student-secondary-link{color:#fff;font-weight:650;text-underline-offset:4px;padding:8px 0}
+.student-feature :focus-visible{outline-color:#bcd4ff!important}
+.student-overview-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(225px,1fr);gap:12px;margin-top:12px}
+.dashboard .student-follow,.dashboard .student-guide{padding:17px 19px}
+.student-follow-title{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.student-caption{display:block;font-size:12px;color:var(--link);font-weight:700}
+.student-follow h3,.student-guide h3{color:var(--text);font-size:17px;line-height:1.28;margin:3px 0 0}
+.student-follow p{color:var(--muted-dash)}
+.student-state{display:inline-flex;padding:5px 8px;background:var(--tint);color:var(--link);border-radius:7px;font-size:11px;line-height:1.35;font-weight:650;text-align:center}
+.student-state-pending{background:var(--pending-bg);color:var(--pending)}
+.student-case-facts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;border-top:1px solid var(--edge);padding-top:11px;margin:12px 0 10px}
+.student-case-facts dt{color:var(--muted-dash);font-size:11px}
+.student-case-facts dd{color:var(--text);font-size:13px;font-weight:650;margin:1px 0 0}
+.student-text-link{display:inline-block;color:var(--link);font-weight:700;font-size:13px;text-underline-offset:3px}
+.student-guide ol{display:grid;gap:6px;margin:9px 0 10px;padding:0;list-style:none}
+.student-guide li{display:flex;gap:8px;align-items:center;color:var(--muted-dash);font-size:13px}
+.student-guide li span{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:6px;background:var(--tint);color:var(--link);font-size:11px;font-weight:750}
+.student-case:target{outline:2px solid var(--focus);outline-offset:2px;scroll-margin-top:18px}
+@media(max-width:660px){.student-overview-grid{grid-template-columns:1fr}.student-feature::before{background-image:linear-gradient(90deg,#0f2747fa,#0f2747bb),var(--campus-photo)}}
+@media(max-width:430px){.dashboard[data-role="student"] .dashboard-sidebar .switch-card{min-width:136px}.dashboard[data-role="student"] .demo-tools{display:none}}
+
+</style>
+<style>
+
+/* Shared Tharollo workspace navigation and student overview */
+html[data-screen="portal"] #platform.dashboard{
+  --dash-bg:#edf2f8;--surface:#ffffff;--surface-subtle:#f6f8fc;--edge:#dce5f0;
+  --navy:#0f2747;--muted-dash:#42536d;
+}
+html[data-screen="portal"][data-theme="dark"] #platform.dashboard{
+  --dash-bg:#101a2b;--surface:#16243a;--surface-subtle:#1b2b44;--edge:#384b67;--muted-dash:#b8c8de;
+}
+html[data-screen="portal"] body{background:#edf2f8}
+html[data-screen="portal"][data-theme="dark"] body{background:#101a2b}
+#platform.dashboard .dashboard-shell{min-height:100svh}
+#platform.dashboard .dashboard-sidebar .switch-card{
+  border-color:#365472;background:#1a3655;border-radius:10px;
+}
+#platform.dashboard .dashboard-sidebar #roleTabs a{white-space:nowrap}
+#platform.dashboard .dashboard-sidebar #roleTabs a[aria-current="page"]{
+  background:#e8f1ff;color:#153b72;
+}
+#platform.dashboard .dashboard-main{width:100%;max-width:1320px;margin:0 auto}
+#platform.dashboard .dashboard-header{
+  border-bottom:1px solid var(--edge);padding-bottom:12px;margin-bottom:12px;
+}
+#platform.dashboard .privacy-warning{
+  background:var(--surface-subtle);border-color:var(--edge);
+  border-left:3px solid #6694e3;margin-bottom:14px;
+}
+#platform.dashboard[data-role="student"] .dashboard-main{max-width:1180px}
+#platform.dashboard .student-feature{
+  min-height:258px;border-radius:17px;
+  background:#112d52;box-shadow:0 12px 26px #08192d18;
+}
+#platform.dashboard .student-feature::before{
+  background-image:linear-gradient(90deg,#102b50 0%,#102b50 35%,#102b50e5 53%,#102b5040 100%),var(--campus-photo);
+  background-position:center,center 43%;
+}
+#platform.dashboard .student-feature-copy{max-width:590px;padding:clamp(24px,4vw,46px)}
+#platform.dashboard .student-feature h2{font-size:clamp(32px,4.3vw,58px);line-height:1.02;letter-spacing:-.055em}
+#platform.dashboard .student-feature p{max-width:39ch}
+#platform.dashboard .student-feature .btn-primary{
+  background:#f1f6ff!important;color:#173b73!important;border-color:#f1f6ff!important;min-height:45px;
+}
+#platform.dashboard .student-feature .btn-primary:hover{background:#dae8ff!important}
+#platform.dashboard .student-overview-grid{gap:14px;margin-top:15px}
+#platform.dashboard .student-follow,#platform.dashboard .student-guide{
+  border-radius:14px;padding:18px 20px;
+}
+#platform.dashboard .student-follow{border-top:3px solid #3471dc!important}
+#platform.dashboard .student-guide{background:var(--surface-subtle)!important}
+#platform.dashboard .student-guide li span{border-radius:50%;background:var(--tint);width:24px;height:24px}
+#platform.dashboard .student-follow h3,#platform.dashboard .student-guide h3{font-size:18px}
+#platform.dashboard .student-case-facts dd{line-height:1.35}
+@media(min-width:1000px){
+  #platform.dashboard[data-role]:not([data-role="management"]) .dashboard-shell{
+    display:grid;grid-template-columns:210px minmax(0,1fr);max-width:1640px;
+  }
+  #platform.dashboard[data-role]:not([data-role="management"]) .dashboard-sidebar{
+    position:sticky;top:0;align-self:start;height:100svh;overflow:auto;
+    display:flex;flex-flow:column nowrap;align-items:stretch;gap:18px;
+    padding:23px 14px;border-radius:0;
+  }
+  #platform.dashboard[data-role]:not([data-role="management"]) .switch-card{
+    margin:0;min-width:0;order:1;padding:10px;
+  }
+  #platform.dashboard[data-role]:not([data-role="management"]) #roleTabs{
+    display:grid;align-self:stretch;flex:none;border:0;padding:0;order:2;
+  }
+  #platform.dashboard[data-role]:not([data-role="management"]) .dashboard-brand{
+    padding:2px 4px;order:0;
+  }
+  #platform.dashboard[data-role]:not([data-role="management"]) .demo-tools{
+    align-self:stretch;margin-top:auto;padding-top:14px;border-top:1px solid #3b526d;order:3;
+  }
+  #platform.dashboard .dashboard-main{padding:26px clamp(24px,3vw,44px) 40px}
+}
+@media(max-width:999px){
+  #platform.dashboard .dashboard-shell{max-width:none}
+  #platform.dashboard[data-role] .dashboard-sidebar{border-radius:0}
+  #platform.dashboard[data-role]:not([data-role="management"]) .dashboard-sidebar{gap:8px 12px}
+  #platform.dashboard[data-role]:not([data-role="management"]) #roleTabs{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;padding:4px;scroll-padding:6px;
+  }
+  #platform.dashboard .dashboard-sidebar #roleTabs a{flex:none}
+}
+@media(max-width:680px){
+  #platform.dashboard .student-feature{min-height:226px}
+  #platform.dashboard .student-feature::before{
+    background-image:linear-gradient(90deg,#102b50,#102b50bd),var(--campus-photo);
+  }
+  #platform.dashboard .student-overview-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+</style>
+<style>
+#platform.dashboard .dashboard-brand{align-items:center;gap:9px}
+#platform.dashboard .dashboard-brand .dashboard-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#2563eb;color:#fff;flex:none}
+#platform.dashboard .dashboard-header{flex-direction:row;align-items:center}
+@media(max-width:620px){
+  #platform.dashboard[data-role="management"] .dashboard-header,
+  #platform.dashboard[data-role="src"] .dashboard-header{flex-direction:column;align-items:flex-start}
+}
+</style>
+<style>
+@media(max-width:730px){
+  #platform.dashboard[data-role="management"] .dashboard-sidebar{
+    padding:12px 16px;
+    gap:9px 14px;
+    justify-content:space-between;
+    align-items:center;
+  }
+  #platform.dashboard[data-role="management"] .dashboard-sidebar .switch-card{
+    min-width:min(205px,100%);
+  }
+  #platform.dashboard[data-role="management"] #roleTabs,
+  #platform.dashboard[data-role="management"] .dashboard-nav{
+    display:flex;
+    flex:1 1 100%;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:4px 7px;
+    overflow:visible;
+    padding:0;
+  }
+  #platform.dashboard[data-role="management"] #roleTabs{
+    order:1;
+    padding-top:8px;
+    border-top:1px solid #3b526d;
+  }
+  #platform.dashboard[data-role="management"] .dashboard-nav{order:2}
+  #platform.dashboard[data-role="management"] .demo-tools{order:3}
+  #platform.dashboard[data-role="management"] :is(#roleTabs,.dashboard-nav) a{
+    flex:0 1 auto;
+    padding:8px;
+    white-space:normal;
+  }
+}
+</style>
+<style>
+
+.portal-skip{position:absolute;left:12px;top:12px;z-index:60;transform:translateY(-160%);background:#fff;color:#0f2747;padding:10px 13px;border-radius:8px;font-weight:700}
+.portal-skip:focus{transform:none}
+#platform.dashboard #roleTabs a{min-height:44px;gap:9px;align-items:center;line-height:1.25}
+#platform.dashboard #roleTabs a:hover:not([aria-current]){background:#2a4767;color:#fff}
+#platform.dashboard #roleTabs a[aria-current="page"]{background:#e9f1ff;color:#153b72;font-weight:750}
+#platform.dashboard .dashboard-nav a{min-height:40px}
+#platform.dashboard .dashboard-sidebar .demo-tools summary{padding:6px 4px}
+#platform.dashboard .dashboard-sidebar #roleSelect{cursor:pointer}
+@media(max-width:999px){
+  #platform.dashboard[data-role]:not([data-role="management"]) #roleTabs{
+    flex:1 1 100%;flex-wrap:wrap;overflow:visible;padding:5px 0 0;
+  }
+}
+@media(max-width:530px){
+  #platform.dashboard[data-role] #roleTabs{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    flex-basis:100%;
+    gap:4px;
+    padding:6px 0 0;
+    border-top:1px solid #3b526d;
+  }
+  #platform.dashboard[data-role] #roleTabs a{min-width:0;padding:9px 8px;white-space:normal}
+  #platform.dashboard[data-role] .dashboard-nav a{font-size:12px}
+}
+
+</style>
 </head>
 <body>
-  <header class="header"><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">T</span><span><span class="brand-title">tharollo<span style="color:var(--green)">ai</span></span><span class="brand-sub">Campus resolution concept</span></span></a><button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation">☰</button><nav id="navLinks" class="nav-links" aria-label="Main navigation"><a href="#home">Home</a><a href="#how">How it works</a><a class="nav-action" href="#platform">Report a concern</a><a href="#collaboration">Collaboration</a></nav></div></header>
-  <main>
-    <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Campus resolution · South Africa</div><h1>Your voice.<br><span>Our shared<br>responsibility.</span></h1><p class="hero-copy">Raise a campus concern, follow the response, and tell your institution whether it helped. Students and university teams can work together to find a way forward.</p><div class="hero-actions"><a class="btn btn-primary" href="#platform">Report a concern <span aria-hidden="true">→</span></a><a class="btn btn-soft" href="#how">How it works</a></div><div class="hero-caption">SERVICE CONCEPT · SYNTHETIC PREVIEW DATA · NO OFFICIAL INTEGRATIONS</div></div><div class="journey-card"><div class="journey-head"><span>What happens after you report</span><span class="pill pill-green">SAMPLE JOURNEY</span></div><div class="journey-case"><strong>Residence hot water outage</strong><p>A fictional group concern about a residence water service.</p><small>SYNTHETIC EXAMPLE · NOT A STUDENT REPORT</small></div><div class="timeline"><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">Your concern is received</div><div class="timeline-note">Student reviews the suggestion</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">A university team takes ownership</div><div class="timeline-note">You can see who is responding</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">Next steps are shared</div><div class="timeline-note">You can follow the progress</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">You tell us if it helped</div><div class="timeline-note">You can ask for more help</div></div></div></div></div></div></section>
-    <div class="success-band"><div class="wrap success-row"><div class="success-statement">Success means concerns students <strong>confirm as resolved.</strong></div><div class="success-note">Monthly measure: student-confirmed resolutions, not reports received or cases closed by an institution.</div></div></div>
-    <section class="content challenge" id="challenge"><div class="wrap"><div class="section-head"><div class="eyebrow">The challenge</div><h2>It can be hard to know where to turn.</h2><p>You should not have to repeat your story or wonder what happens next. A shared process helps everyone see who is responding and when you will hear back.</p></div><div class="challenge-grid"><article class="challenge-card"><h3>One place to start</h3><p>Share your concern in one place and keep track of the response.</p></article><article class="challenge-card"><h3>Know who is helping</h3><p>See which university team is looking into your concern and when to expect an update.</p></article><article class="challenge-card"><h3>Spot shared concerns</h3><p>When students raise similar concerns, teams can notice patterns and work on lasting improvements.</p></article><article class="challenge-card"><h3>Your feedback matters</h3><p>You get to say whether the response solved the problem.</p></article></div></div></section>
-    <section class="content" id="how"><div class="wrap"><div class="section-head"><div class="eyebrow">How it works</div><h2>Here is what happens next.</h2><p>A person reviews each concern. You can follow its progress and share feedback at every step.</p></div><div class="steps"><article class="step"><span class="step-no">01 · REPORT</span><h3>Tell us what is happening</h3><p>Tell us what is happening. You can report on your own or with others, check the suggested topic, and choose whether your concern is confidential.</p><ul><li>Minimum information</li><li>Category can be corrected</li><li>Clear acknowledgement</li></ul></article><article class="step"><span class="step-no">02 · COORDINATE</span><h3>Your university responds</h3><p>An SRC representative can help raise shared concerns. The university team records who is responsible and when they will update you.</p><ul><li>Human review</li><li>Named owner and deadline</li><li>Action plan with steps</li></ul></article><article class="step"><span class="step-no">03 · RESOLVE</span><h3>You decide if it is resolved</h3><p>Follow the updates, then let us know whether the concern is resolved or still needs attention.</p><ul><li>Transparent case history</li><li>Student feedback</li><li>Monthly outcome measure</li></ul></article></div></div></section>
+    <header class="header"><div class="wrap nav"><a class="brand" href="/#home"><span class="brand-mark">T</span><span><span class="brand-title">tharollo<span style="color:var(--green)">ai</span></span><span class="brand-sub">Campus resolution concept</span></span></a><button id="mobileToggle" class="mobile-toggle" aria-label="Toggle navigation" aria-controls="navLinks">☰</button><nav id="navLinks" class="nav-links" aria-label="Main navigation"><a href="/#home">Home</a><a href="/#how">How it works</a><a class="nav-action" href="/student">Report and track</a><a href="/collaborators/planning">Collaboration</a><a href="/admin">Admin console</a></nav></div></header>
+  <main id="siteMain">
+
+
+    <section data-public class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Campus resolution · South Africa</div><h1>Listen. Connect. Resolve.</h1><p class="hero-copy">Raise a campus concern, follow the response, and tell your institution whether it helped. Students and university teams can work together to find a way forward.</p><div class="hero-actions"><a class="btn btn-primary" href="/student">Report a concern <span aria-hidden="true">→</span></a><a class="btn btn-soft" href="/#how">How it works</a></div><div class="hero-caption">SERVICE CONCEPT · SYNTHETIC PREVIEW DATA · NO OFFICIAL INTEGRATIONS</div></div><div class="journey-card"><div class="journey-head"><span>What happens after you report</span><span class="pill pill-green">SAMPLE JOURNEY</span></div><div class="journey-case"><strong>Residence hot water outage</strong><p>A fictional group concern about a residence water service.</p><small>SYNTHETIC EXAMPLE · NOT A STUDENT REPORT</small></div><div class="timeline"><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">Your concern is received</div><div class="timeline-note">Student reviews the suggestion</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">A university team takes ownership</div><div class="timeline-note">You can see who is responding</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">Next steps are shared</div><div class="timeline-note">You can follow the progress</div></div></div><div class="timeline-item"><i class="timeline-dot"></i><div><div class="timeline-title">You tell us if it helped</div><div class="timeline-note">You can ask for more help</div></div></div></div></div></div></section>
+    <div data-public class="success-band"><div class="wrap success-row"><div class="success-statement">Success means concerns students <strong>confirm as resolved.</strong></div><div class="success-note">Monthly measure: student-confirmed resolutions, not reports received or cases closed by an institution.</div></div></div>
+    <section data-public class="content challenge" id="challenge"><div class="wrap"><div class="section-head"><div class="eyebrow">The challenge</div><h2>It can be hard to know where to turn.</h2><p>You should not have to repeat your story or wonder what happens next. A shared process helps everyone see who is responding and when you will hear back.</p></div><div class="challenge-grid"><article class="challenge-card"><h3>One place to start</h3><p>Share your concern in one place and keep track of the response.</p></article><article class="challenge-card"><h3>Know who is helping</h3><p>See which university team is looking into your concern and when to expect an update.</p></article><article class="challenge-card"><h3>Spot shared concerns</h3><p>When students raise similar concerns, teams can notice patterns and work on lasting improvements.</p></article><article class="challenge-card"><h3>Your feedback matters</h3><p>You get to say whether the response solved the problem.</p></article></div></div></section>
+    <section data-public class="content" id="how"><div class="wrap"><div class="section-head"><div class="eyebrow">How it works</div><h2>Here is what happens next.</h2><p>A person reviews each concern. You can follow its progress and share feedback at every step.</p></div><div class="steps"><article class="step"><span class="step-no">01 · REPORT</span><h3>Tell us what is happening</h3><p>Tell us what is happening. You can report on your own or with others, check the suggested topic, and choose whether your concern is confidential.</p><ul><li>Minimum information</li><li>Category can be corrected</li><li>Clear acknowledgement</li></ul></article><article class="step"><span class="step-no">02 · COORDINATE</span><h3>Your university responds</h3><p>An SRC representative can help raise shared concerns. The university team records who is responsible and when they will update you.</p><ul><li>Human review</li><li>Named owner and deadline</li><li>Action plan with steps</li></ul></article><article class="step"><span class="step-no">03 · RESOLVE</span><h3>You decide if it is resolved</h3><p>Follow the updates, then let us know whether the concern is resolved or still needs attention.</p><ul><li>Transparent case history</li><li>Student feedback</li><li>Monthly outcome measure</li></ul></article></div></div></section>
     
-    <section class="content roles" id="stakeholders"><div class="wrap"><div class="section-head"><div class="eyebrow">Stakeholder ecosystem</div><h2>Shared responsibility. Clearly defined.</h2><p>Each role sees only the information needed for its part in the process.</p></div><div class="roles-grid"><article class="role-card"><span>STUDENTS</span><h3>Set the direction</h3><p>Report or join concerns, choose confidentiality, message management and confirm the outcome.</p></article><article class="role-card"><span>SRC REPRESENTATIVES</span><h3>Represent shared issues</h3><p>Review non-confidential concerns, identify common themes and recommend engagement.</p></article><article class="role-card"><span>UNIVERSITY TEAM</span><h3>Own the response</h3><p>Assign responsible units, set update dates, reply and document action plans.</p></article><article class="role-card"><span>SASRIA</span><h3>See aggregate patterns</h3><p>View anonymised, aggregated insights only. Individual cases are unavailable in this role.</p></article></div><p class="panel-note">Funding or policy matters may need referral to organisations such as NSFAS or DHET in a future, validated service. This preview has no official integrations or institutional partners.</p></div></section>
-    <section class="content" id="rights"><div class="wrap"><div class="section-head"><div class="eyebrow">Rights, privacy and accountability</div><h2>Technology that listens, not watches.</h2><p>This is a fictional browser demonstration, not a production grievance channel. Do not enter real names, student numbers, contact details or sensitive personal information.</p></div><div class="privacy-grid"><article class="privacy-panel"><h3>Student rights and choices</h3><ul><li>Peaceful protest, expression and association remain legitimate rights.</li><li>Students may choose individual or collective reporting and correct category suggestions.</li><li>Students can review updates and confirm whether a concern was resolved.</li><li>This concept does not replace formal university complaints, appeals or urgent support channels.</li></ul></article><article class="privacy-panel"><h3>Privacy and limits</h3><ul><li>Confidential cases are hidden from SRC views and excluded before Sasria aggregates are calculated.</li><li>No political affiliation is collected. No student is scored for protest risk or politically monitored.</li><li>Fictional cases are stored in this browser’s local storage; clearing browser data removes them.</li><li>No secure sign-in, external email, institutional connection, NSFAS integration or DHET integration exists.</li></ul></article></div></div></section>
-    <section class="content platform" id="platform"><div class="wrap"><div class="planner-flow workflow-stages" aria-label="Three stage resolution flow"><button type="button" data-demo-role="student" data-demo-target="platform" aria-current="step">1&nbsp; Student intake</button><button type="button" data-demo-role="management" data-demo-target="platform">2&nbsp; SRC &amp; management</button><button type="button" data-demo-role="sasria" data-demo-target="collaboration">3&nbsp; Collaborators · SASRIA &amp; SASMA</button></div><div class="platform-heading"><div class="section-head"><div class="eyebrow">Tharollo AI · demonstration</div><h2>Your concern, with a clear next step.</h2><p>Choose a view below to explore how students and university teams can work through a concern.</p></div><div class="role-picker"><label for="roleSelect">Choose a view</label><select id="roleSelect" class="form-control"><option value="student">Student</option><option value="src">SRC representative</option><option value="management">University management</option><option value="sasria">Sasria representative</option></select></div></div><div class="role-layout"><aside class="role-sidebar"><div class="role-description" id="roleDescription"></div><nav class="role-tabs" id="roleTabs"></nav><div class="view-hint" style="border-top:1px solid var(--line);margin-top:10px;padding:10px 3px 0">Synthetic records are stored in this browser only.<br><button id="resetData" class="mini-button" style="margin-top:8px">Reset preview data</button></div></aside><div class="role-main"><div class="privacy-warning"><b>Sample workspace.</b> The cases here are fictional. Please do not enter personal or sensitive information.</div><div id="roleView"></div></div></div></div></section>
-    <section class="content planner-section" id="collaboration"><div class="wrap"><div class="section-head"><div class="eyebrow">Collaborative response planning</div><h2>Collaborative response &amp; early-engagement hub</h2><p>Follow the journey from a student-raised concern to a coordinated response and an outcome students can confirm. The collaborator workspace below uses aggregate synthetic examples only.</p></div><div class="planner-banner"><div><div class="planner-tags"><span class="planner-tag">SASRIA · AGGREGATED INSIGHT</span><span class="planner-tag">SASMA · ILLUSTRATIVE</span><span class="planner-tag">SYNTHETIC DATA</span></div><h3>From student voice to coordinated institutional action.</h3></div><span class="planner-badge">CONCEPT ONLY · NO AFFILIATION OR INTEGRATION</span></div><div class="planner-grid"><article class="planner-card planner-dark"><div class="planner-kicker">RESEARCH CONTEXT + SYNTHETIC SCENARIO</div><h3>Where should the institution focus its response?</h3><p>Explore recurring service concerns from fictional cases. Historical research is descriptive context—not a forecast, protest-risk score or institutional performance measure.</p><div class="planner-evidence"><b>Historical EDA · supplied research sample</b><span>Resolution was recorded for 57% where negotiation was noted (n=23), versus 21% where public statements were noted (n=68). Small observational samples; this does not establish causation.</span></div><label for="planCategory">Concern theme</label><select id="planCategory"><option>Accommodation</option><option>Funding and financial aid</option><option>Campus services and infrastructure</option><option>Academic concerns</option><option>Safety and wellbeing</option></select><div class="planner-target"><label for="planDays">Suggested student update window</label><output id="planDaysLabel">2 working days</output></div><input id="planDays" type="range" min="1" max="5" value="2"><div class="planner-stats"><div class="planner-stat"><span>SYNTHETIC CASES</span><b id="planCases">0</b></div><div class="planner-stat"><span>SIMULATED PARTICIPANTS</span><b id="planParticipants">0</b></div><div class="planner-stat"><span>UPDATE TARGET</span><b id="planTarget">2 days</b></div></div><div class="planner-disclosure">Confidential cases are excluded before aggregation. Small-group disclosure protection has not been validated for real data.</div></article><article class="planner-card planner-light"><div class="planner-kicker">COORDINATED RESPONSE · LOCAL DRAFT</div><h3>Prepare an institutional action brief</h3><p>Turn aggregate themes into practical discussion points for the responsible university unit. The note is illustrative and does not contact a university, SRC, Sasria or Sasma.</p><div class="planner-recipient"><b>Illustrative coordination</b><br>Responsible university unit · student affairs · SRC on non-confidential shared themes</div><label for="planDraft">Suggested next steps</label><textarea id="planDraft" readonly aria-live="polite">Generate an action brief from the selected synthetic theme. It stays in this browser; nothing is sent.</textarea><button id="createDraft" class="btn btn-primary" type="button" style="width:100%;margin-top:10px;justify-content:space-between">Generate local action brief <span aria-hidden="true">↗</span></button><div id="draftStatus" class="planner-draft-status" role="status">Synthetic planning aid · nothing is sent or stored externally.</div></article></div></div></section>
-    <section class="closing"><div class="wrap closing-inner"><div><div class="eyebrow">A clearer way forward</div><h2>Better conversations.<br><span>More accountable outcomes.</span></h2><p>Explore the workflow and see how a case timeline can give students and institutions a shared view of the next step.</p></div></div></section>
+    <section data-public class="content roles" id="stakeholders"><div class="wrap"><div class="section-head"><div class="eyebrow">Stakeholder ecosystem</div><h2>Shared responsibility. Clearly defined.</h2><p>Each role sees only the information needed for its part in the process.</p></div><div class="roles-grid"><article class="role-card"><span>STUDENTS</span><h3>Set the direction</h3><p>Report or join concerns, choose confidentiality, message management and confirm the outcome.</p></article><article class="role-card"><span>SRC REPRESENTATIVES</span><h3>Represent shared issues</h3><p>Review non-confidential concerns, identify common themes and recommend engagement.</p></article><article class="role-card"><span>UNIVERSITY TEAM</span><h3>Own the response</h3><p>Assign responsible units, set update dates, reply and document action plans.</p></article><article class="role-card"><span>SASRIA</span><h3>See aggregate patterns</h3><p>View anonymised, aggregated insights only. Individual cases are unavailable in this role.</p></article></div><p class="panel-note">Funding or policy matters may need referral to organisations such as NSFAS or DHET in a future, validated service. This preview has no official integrations or institutional partners.</p></div></section>
+    <section data-public class="content" id="rights"><div class="wrap"><div class="section-head"><div class="eyebrow">Rights, privacy and accountability</div><h2>Technology that listens, not watches.</h2><p>This is a fictional browser demonstration, not a production grievance channel. Do not enter real names, student numbers, contact details or sensitive personal information.</p></div><div class="privacy-grid"><article class="privacy-panel"><h3>Student rights and choices</h3><ul><li>Peaceful protest, expression and association remain legitimate rights.</li><li>Students may choose individual or collective reporting and correct category suggestions.</li><li>Students can review updates and confirm whether a concern was resolved.</li><li>This concept does not replace formal university complaints, appeals or urgent support channels.</li></ul></article><article class="privacy-panel"><h3>Privacy and limits</h3><ul><li>Confidential cases are hidden from SRC views and excluded before Sasria aggregates are calculated.</li><li>No political affiliation is collected. No student is scored for protest risk or politically monitored.</li><li>Fictional cases are stored in this browser’s local storage; clearing browser data removes them.</li><li>No secure sign-in, external email, institutional connection, NSFAS integration or DHET integration exists.</li></ul></article></div></div></section>
+
+    <section hidden class="dashboard" data-role="student" id="platform" aria-labelledby="dashboardTitle">
+      <a class="portal-skip" href="#workspace-content">Skip to workspace content</a>
+      <div class="dashboard-shell">
+        <aside class="dashboard-sidebar">
+          <a class="dashboard-brand" href="/"><span class="dashboard-mark" aria-hidden="true">T</span>Tharollo AI</a>
+          <div class="switch-card">
+            <label for="roleSelect">Demo role</label>
+            <select id="roleSelect">
+              <option value="student">Student</option>
+              <option value="src">SRC representative</option>
+              <option value="management">University management</option>
+              <option value="sasria">Sasria representative</option>
+            </select>
+            <div id="roleDescription"></div>
+          </div>
+          <nav id="roleTabs" aria-label="Workspace sections"></nav>
+          <nav class="dashboard-nav" aria-label="Other portals and site links">
+            <a href="/student"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Report and track</a>
+            <a href="/#home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z M9 20v-6h6v6"/></svg> About Tharollo AI</a>
+            <a href="/#how"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg> How it works</a>
+            <a href="/collaborators/planning"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m1 3a4 4 0 0 1 3 4v2"/></svg> Collaboration</a>
+            <a href="/#rights"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9z M9 12l2 2 4-4"/></svg> Rights &amp; privacy</a>
+          </nav>
+
+          <details class="demo-tools"><summary>Demo tools</summary><button id="resetData" class="mini-button" type="button">Reset preview data</button></details>
+        </aside>
+        <div class="dashboard-main" id="workspace-content" tabindex="-1">
+          <header class="dashboard-header">
+            <div><h1 id="dashboardTitle">Your concerns</h1><time id="dashboardDate"></time></div>
+            <div class="dashboard-tools">
+              <label class="dashboard-search" for="caseSearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Search cases</span><input type="search" id="caseSearch" placeholder="Search cases"></label>
+              <button type="button" id="themeToggle" class="icon-button" aria-label="Dark mode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/></svg></button>
+              <button type="button" id="notificationBell" class="icon-button" aria-label="View notifications" aria-controls="notificationsPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></button>
+            </div>
+          </header>
+          <div class="privacy-warning"><b>Fictional data.</b> Role switching is not authentication. Use synthetic information only.</div>
+          <div id="dashboardKpis" class="dashboard-kpis" aria-label="Live preview metrics" aria-live="polite"></div>
+          <div id="workspaceGrid" class="dashboard-grid">
+            <div>
+              <div id="dashboardDonuts" class="dashboard-donuts"></div>
+              <p id="searchStatus" role="status" hidden></p>
+              <div id="roleView"></div>
+            </div>
+            <aside class="dashboard-rail" id="dashboardRail" aria-label="Case updates"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section hidden class="content planner-section" id="collaboration"><div class="wrap"><div class="section-head"><div class="eyebrow">Collaborative response planning</div><h2>Collaborative response &amp; early-engagement hub</h2><p>Follow the journey from a student-raised concern to a coordinated response and an outcome students can confirm. The collaborator workspace below uses aggregate synthetic examples only.</p></div><div class="planner-banner"><div><div class="planner-tags"><span class="planner-tag">SASRIA · AGGREGATED INSIGHT</span><span class="planner-tag">SASMA · ILLUSTRATIVE</span><span class="planner-tag">SYNTHETIC DATA</span></div><h3>From student voice to coordinated institutional action.</h3></div><span class="planner-badge">CONCEPT ONLY · NO AFFILIATION OR INTEGRATION</span></div><div class="planner-grid"><article class="planner-card planner-dark"><div class="planner-kicker">SYNTHETIC SCENARIO</div><h3>Where should the institution focus its response?</h3><p>Explore recurring service concerns from fictional cases and set a proposed student update window.</p><label for="planCategory">Concern theme</label><select id="planCategory"><option>Accommodation</option><option>Funding and financial aid</option><option>Campus services and infrastructure</option><option>Academic concerns</option><option>Safety and wellbeing</option></select><div class="planner-target"><label for="planDays">Suggested student update window</label><output id="planDaysLabel">2 working days</output></div><input id="planDays" type="range" min="1" max="5" value="2"><div class="planner-stats"><div class="planner-stat"><span>SYNTHETIC CASES</span><b id="planCases">0</b></div><div class="planner-stat"><span>SIMULATED PARTICIPANTS</span><b id="planParticipants">0</b></div><div class="planner-stat"><span>UPDATE TARGET</span><b id="planTarget">2 days</b></div></div><div class="planner-disclosure">Confidential cases are excluded before aggregation. Small-group disclosure protection has not been validated for real data.</div></article><article class="planner-card planner-light"><div class="planner-kicker">COORDINATED RESPONSE · LOCAL DRAFT</div><h3>Prepare an institutional action brief</h3><p>Turn aggregate themes into practical discussion points for the responsible university unit. The note is illustrative and does not contact a university, SRC, Sasria or Sasma.</p><div class="planner-recipient"><b>Illustrative coordination</b><br>Responsible university unit · student affairs · SRC on non-confidential shared themes</div><label for="planDraft">Suggested next steps</label><textarea id="planDraft" readonly aria-live="polite">Generate an action brief from the selected synthetic theme. It stays in this browser; nothing is sent.</textarea><button id="createDraft" class="btn btn-primary" type="button" style="width:100%;margin-top:10px;justify-content:space-between">Generate local action brief <span aria-hidden="true">↗</span></button><div id="draftStatus" class="planner-draft-status" role="status">Synthetic planning aid · nothing is sent or stored externally.</div></article></div></div></section>
+    <section data-public class="closing"><div class="wrap closing-inner"><div><div class="eyebrow">A clearer way forward</div><h2>Better conversations.<br><span>More accountable outcomes.</span></h2><p>Explore the workflow and see how a case timeline can give students and institutions a shared view of the next step.</p></div></div></section>
   </main>
-  <footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">T</span><span><span class="brand-title">tharolloai</span><span class="brand-sub">A clearer path to resolution</span></span></a><p>Helping students raise campus concerns, follow responses, and share whether the outcome helped.</p></div><div class="footer-nav-wrap"><span class="footer-label">Explore</span><nav class="footer-links" aria-label="Footer navigation"><a href="#how">How it works</a><a href="#platform">Report a concern</a><a href="#collaboration">Collaboration</a><a href="#rights">Rights &amp; privacy</a></nav></div></div><div class="footer-bottom"><span>© 2026 Tharollo AI</span><span>Fictional demonstration · No official university integrations</span></div></div></footer>
+  <footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="brand" href="/#home"><span class="brand-mark">T</span><span><span class="brand-title">tharolloai</span><span class="brand-sub">A clearer path to resolution</span></span></a><p>Helping students raise campus concerns, follow responses, and share whether the outcome helped.</p></div><div class="footer-nav-wrap"><span class="footer-label">Explore</span><nav class="footer-links" aria-label="Footer navigation"><a href="/#how">How it works</a><a href="/student">Report a concern</a><a href="/collaborators/planning">Collaboration</a><a href="/#rights">Rights &amp; privacy</a></nav></div></div><div class="footer-bottom"><span>© 2026 Tharollo AI</span><span>Fictional demonstration · No official university integrations</span></div></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script>
     (() => {
@@ -232,7 +666,30 @@ body{background:var(--paper);color:var(--ink)}.header{background:#f7f3fcf5;borde
         {id:'THG-019',title:'Private request for wellbeing support',university:'Mahlathi University',category:'Safety and wellbeing',description:'I would like to ask for a confidential conversation about access to wellbeing support.',confidential:true,collective:false,participants:1,status:'Assigned',createdAt:dateAt(-1),owner:'Student Wellbeing Service',deadline:dateAt(2),updates:[{type:'Submitted',text:'Confidential synthetic concern submitted.',at:dateAt(-1),by:'Student'},{type:'Classified',text:'Category checked by student: Safety and wellbeing.',at:dateAt(-1),by:'Student'},{type:'Assigned',text:'Routed to Student Wellbeing Service.',at:dateAt(0),by:'University management'}],messages:[],plan:null,notifications:[],resolution:null},
       ];
       function loadCases(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(Array.isArray(saved))return saved;}catch{}const initial=seedCases();try{localStorage.setItem(STORAGE_KEY,JSON.stringify(initial));}catch{}return initial;}
-      const state={cases:loadCases(),role:'student',tab:0};
+
+      const pages = {
+        '/student': ['student', 0, 'Your concerns'],
+        '/student/report': ['student', 1, 'Report a concern'],
+        '/student/concerns': ['student', 0, 'My concerns'],
+        '/student/help': ['student', 0, 'Help and privacy'],
+        '/src': ['src', 0, 'Shared concerns'],
+        '/src/themes': ['src', 1, 'Common themes'],
+        '/management': ['management', 0, 'University management dashboard'],
+        '/management/cases': ['management', 0, 'Case queue'],
+        '/management/plans': ['management', 1, 'Action plans'],
+        '/collaborators': ['sasria', 0, 'Collaborator insights'],
+        '/collaborators/planning': ['sasria', 0, 'Response planning'],
+      };
+      const rolePages = {
+        student: [['/student','Overview','grid'],['/student/report','Report a concern','plus'],['/student/concerns','My concerns','folder'],['/student/help','Help and privacy','help']],
+        src: [['/src','Shared concerns','folder'],['/src/themes','Common themes','chart']],
+        management: [['/management','Overview','grid'],['/management/cases','Case queue','folder'],['/management/plans','Action plans','plan']],
+        sasria: [['/collaborators','Aggregate insights','chart'],['/collaborators/planning','Response planning','plan']],
+      };
+      const route = location.pathname.replace(/\/$/, '') || '/';
+      const page = pages[route];
+      const state = {cases:loadCases(),role:page?.[0]??'student',tab:page?.[1]??0};
+
       const $=(selector,root=document)=>root.querySelector(selector);
       const esc=(value='')=>String(value).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const prettyDate=(value)=>value?new Date(value).toLocaleDateString('en-ZA',{day:'numeric',month:'short'}):'Not set';
@@ -243,42 +700,244 @@ body{background:var(--paper);color:var(--ink)}.header{background:#f7f3fcf5;borde
       function addUpdate(item,actor,type,text,status=item.status){const at=new Date().toISOString();item.status=status;item.updates??=[];item.updates.push({type,text,at,by:actor});if(actor==='University management'){notify(item,'Student',text);if(!item.confidential)notify(item,'SRC representative',text);}else if(actor==='SRC representative'){notify(item,'University management',text);notify(item,'Student',text);}else if(actor==='Student')notify(item,'University management',text);}
       function timeline(item){return `<div class="timeline-list"><strong style="font-size:10px">Case timeline</strong>${(item.updates||[]).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).map(update=>`<div class="timeline-row"><i></i><div><b>${esc(update.type)}</b> · ${esc(update.text)}<small>${esc(update.by||'System')} · ${esc(prettyDate(update.at))}</small></div></div>`).join('')}${(item.messages||[]).map(message=>`<div class="comment"><b>${esc(message.by)}:</b> ${esc(message.text)} <small>${esc(prettyDate(message.at))}</small></div>`).join('')}${item.plan?`<div class="comment"><b>Action plan · ${esc(item.plan.owner)}</b> · due ${esc(prettyDate(item.plan.due))}<ul>${item.plan.steps.map(step=>`<li>${esc(step)}</li>`).join('')}</ul></div>`:''}</div>`;}
       
-      function studentCard(item){return `<article class="case-card student-case" data-case="${esc(item.id)}"><div class="case-top"><div><div class="case-title">${esc(item.title)}</div><div class="case-meta">${esc(item.category)} · ${item.collective?`${Number(item.participants)||1} students affected`:'Individual concern'}${item.confidential?' · Confidential':''}</div></div><span class="status">${esc(item.status)}</span></div><p class="case-description">${esc(item.description)}</p><div class="case-foot"><span>Responsible team: ${esc(item.owner||'Being assigned')}</span><span>Next update: ${esc(prettyDate(item.deadline))}</span></div><details class="case-updates"><summary>View updates and messages</summary>${timeline(item)}</details><div class="case-actions">${item.collective&&!item.confidential?`<button class="mini-button" data-action="join">Join this concern</button>`:''}<button class="mini-button" data-action="message">Send a message</button>${item.status==='Awaiting Student Feedback'?'<button class="mini-button primary" data-action="confirm">Yes, resolved</button><button class="mini-button" data-action="reopen">Still needs attention</button>':''}</div></article>`;}
-      function managementCard(item){return `<article class="case-card" data-case="${esc(item.id)}"><div class="case-top"><div><div class="case-title">${esc(item.title)}</div><div class="case-meta">${esc(item.id)} · ${esc(item.university)} · ${esc(item.category)}${item.confidential?' · CONFIDENTIAL':''}</div></div><span class="status">${esc(item.status)}</span></div><p class="case-description">${esc(item.description)}</p><div class="case-foot"><span>${item.collective?`${Number(item.participants)||1} students`:'Individual concern'} · Owner: ${esc(item.owner||'Unassigned')}</span><span>Due ${esc(prettyDate(item.deadline))}</span></div>${timeline(item)}<form class="management-form" data-manage-case="${esc(item.id)}"><div class="field"><label>Responsible unit</label><input name="owner" value="${esc(item.owner||'')}" placeholder="e.g. Student Funding Office" required></div><div class="field"><label>Response due</label><input name="deadline" type="date" value="${esc((item.deadline||'').slice(0,10))}" required></div><div class="field"><label>Case status</label><select name="status">${STATUSES.filter(status=>status!=='Resolved').map(status=>`<option ${item.status===status?'selected':''}>${esc(status)}</option>`).join('')}</select></div><div class="field wide"><label>Student-facing response</label><textarea name="response" placeholder="Write a concise update (fictional preview only)."></textarea></div><div class="field wide"><label>Action plan · owner, due date and steps</label><textarea name="plan" placeholder="One step per line. Add owner and due date above.">${esc(item.plan?.steps?.join('\n')||'')}</textarea></div><div class="field wide"><button class="mini-button primary" type="submit">Save ownership and update</button></div></form></article>`;}
-      function notificationPanel(role){if(role==='sasria')return '';const name=roleInfo[role].name;const notes=state.cases.flatMap(item=>(item.notifications||[]).filter(n=>n.to===name&&(!item.confidential||role==='student'))).slice(-5).reverse();return notes.length?`<div class="view-card"><div class="view-card-head"><div><h3>Recent updates</h3><div class="view-hint">In-page preview notifications · not external messages.</div></div><span class="pill pill-green">${notes.length} UPDATES</span></div><div class="notification-list">${notes.map(n=>`<div class="notification"><b>${esc(n.caseId)}</b> · ${esc(n.text)}</div>`).join('')}</div></div>`:'';}
-      function renderStudent(){if(state.tab===1)return `<section class="view-card"><div class="view-card-head"><div><h3>Report a concern</h3><div class="view-hint">Use synthetic information only. Do not enter personal or sensitive details.</div></div></div><form id="reportForm" class="form-grid"><div class="field"><label for="university">University</label><select id="university"><option>Mahlathi University · fictional</option><option>Imbali University · fictional</option><option>Karoo Coast University · fictional</option></select></div><div class="field"><label for="location">Campus or service area · optional</label><input id="location" maxlength="100" placeholder="e.g. Residence services"></div><div class="field wide"><label for="reportTitle">Short title</label><input id="reportTitle" maxlength="120" required placeholder="What needs attention?"></div><div class="field wide"><label for="description">Describe the concern</label><textarea id="description" minlength="12" required placeholder="What happened and what outcome would help?"></textarea></div><div class="field"><label for="category">Category · keyword baseline suggestion</label><select id="category">${CATEGORIES.map(category=>`<option>${esc(category)}</option>`).join('')}</select></div><div class="field"><label class="check-row"><input id="collective" type="checkbox"> This affects other students too; allow joining</label></div><div class="field wide"><div id="classifierNote" class="classifier-note">Keyword baseline: write a description to see a suggestion. This is not a trained AI model; you can change the category.</div></div><div class="field wide"><label class="check-row"><input id="confidential" type="checkbox"> Mark confidential. Hidden from SRC; excluded from Sasria aggregates.</label></div><div class="field wide"><button class="btn btn-primary" type="submit">Submit synthetic preview concern</button></div></form></section>`;
-        const resolved=state.cases.filter(item=>item.resolution?.confirmed).length;return `<section class="view-card student-intake"><div class="intake-copy"><span class="intake-kicker">STUDENT INTAKE · TEXT-BASED PREVIEW</span><h3>Tell us what happened.</h3><p>A few details are all you need. We’ll help you follow the response and let us know if it helped.</p><button class="btn btn-primary" type="button" data-tab="1">Report a concern <span aria-hidden="true">→</span></button><small>Fictional details only. This preview does not contact a university.</small></div><aside class="intake-benefits" aria-label="What happens next"><span class="benefit-kicker">WHAT HAPPENS NEXT</span><div><b>1</b><span>We send the concern to the right team.</span></div><div><b>2</b><span>You can follow updates and see the next response date.</span></div><div><b>3</b><span>You tell us whether the response helped.</span></div></aside></section><section class="view-card"><div class="view-card-head"><div><h3>Your concerns</h3><div class="view-hint">Follow who is helping and when you can expect to hear back.</div></div><button class="btn btn-primary" type="button" data-tab="1">＋ Report a concern</button></div><div class="metrics"><div class="metric"><span>SYNTHETIC CASES</span><b>${state.cases.length}</b></div><div class="metric"><span>OPEN</span><b>${state.cases.filter(item=>item.status!=='Resolved').length}</b></div><div class="metric"><span>STUDENT CONFIRMED</span><b>${resolved}</b></div><div class="metric"><span>DATA SOURCE</span><b style="font-size:12px">Browser only</b></div></div><div class="case-list">${state.cases.map(studentCard).join('')}</div></section><section class="view-card"><div class="view-card-head"><div><h3>How we measure progress</h3><div class="view-hint">Student-confirmed resolutions · simulated, not university performance.</div></div><span class="pill pill-green">SYNTHETIC</span></div><p class="success-message">A case counts as resolved only after the student confirms the outcome.</p></section>`;}
+      function studentCard(item){return `<article class="case-card student-case" id="case-${esc(item.id)}" data-case="${esc(item.id)}"><div class="case-top"><div><div class="case-title">${esc(item.title)}</div><div class="case-meta">${esc(item.category)} · ${item.collective?`${Number(item.participants)||1} students affected`:'Individual concern'}${item.confidential?' · Confidential':''}</div></div><span class="status">${esc(item.status)}</span></div><div class="case-foot"><span>Responsible team: ${esc(item.owner||'Being assigned')}</span><span>Next update: ${esc(prettyDate(item.deadline))}</span></div><details class="case-updates"><summary>Case details and updates</summary><p class="case-description">${esc(item.description)}</p>${timeline(item)}</details><div class="case-actions">${item.collective&&!item.confidential?`<button class="mini-button" data-action="join">Join this concern</button>`:''}<button class="mini-button" data-action="message">Send a message</button>${item.status==='Awaiting Student Feedback'?'<button class="mini-button primary" data-action="confirm">Yes, resolved</button><button class="mini-button" data-action="reopen">Still needs attention</button>':''}</div></article>`;}
+      function managementCard(item){return `<article class="case-card" data-case="${esc(item.id)}"><div class="case-top"><div><div class="case-title">${esc(item.title)}</div><div class="case-meta">${esc(item.id)} · ${esc(item.university)} · ${esc(item.category)}${item.confidential?' · CONFIDENTIAL':''}</div></div><span class="status">${esc(item.status)}</span></div><p class="case-description">${esc(item.description)}</p><div class="case-foot"><span>${item.collective?`${Number(item.participants)||1} students`:'Individual concern'} · Owner: ${esc(item.owner||'Unassigned')}</span><span>Due ${esc(prettyDate(item.deadline))}</span></div>${timeline(item)}${item.status!=='Resolved'?`<form class="management-form" data-manage-case="${esc(item.id)}"><div class="field"><label for="owner-${esc(item.id)}">Responsible unit</label><input id="owner-${esc(item.id)}" name="owner" value="${esc(item.owner||'')}" placeholder="e.g. Student Funding Office" required></div><div class="field"><label for="deadline-${esc(item.id)}">Response due</label><input id="deadline-${esc(item.id)}" name="deadline" type="date" value="${esc((item.deadline||'').slice(0,10))}" required></div><div class="field"><label for="status-${esc(item.id)}">Case status</label><select id="status-${esc(item.id)}" name="status">${STATUSES.filter(status=>status!=='Resolved').map(status=>`<option ${item.status===status?'selected':''}>${esc(status)}</option>`).join('')}</select></div><div class="field wide"><label for="response-${esc(item.id)}">Student-facing response</label><textarea id="response-${esc(item.id)}" name="response" placeholder="Write a concise update (fictional preview only)."></textarea></div><div class="field wide"><label for="plan-${esc(item.id)}">Action plan · owner, due date and steps</label><textarea id="plan-${esc(item.id)}" name="plan" placeholder="One step per line. Add owner and due date above.">${esc(item.plan?.steps?.join('\n')||'')}</textarea></div><div class="field wide"><button class="mini-button primary" type="submit">Save ownership and update</button></div></form>`:''}</article>`;}
+      function renderStudent(){if(state.tab===1)return `<section class="view-card"><div class="view-card-head"><div><h3>Report a concern</h3><div class="view-hint">Use fictional details only.</div></div></div><form id="reportForm" class="form-grid"><div class="field wide"><label for="reportChannel">Report channel</label><select id="reportChannel"><option value="web">Web form</option><option value="whatsapp">WhatsApp simulation</option></select></div><div class="field wide" id="whatsappConsent" hidden><label class="check-row"><input id="consentToSimulate" type="checkbox"> I agree to save this fictional WhatsApp report in this browser.</label><small class="muted">No message is sent to WhatsApp. Simulated WhatsApp reports are confidential.</small></div><div class="field"><label for="university">University</label><select id="university"><option>Mahlathi University · fictional</option><option>Imbali University · fictional</option><option>Karoo Coast University · fictional</option></select></div><div class="field wide"><label for="reportTitle">Short title</label><input id="reportTitle" maxlength="120" required placeholder="What needs attention?"></div><div class="field wide"><label for="description">Describe the concern</label><textarea id="description" minlength="12" required placeholder="What happened and what outcome would help?"></textarea></div><div class="field"><label for="category">Topic</label><select id="category">${CATEGORIES.map(category=>`<option>${esc(category)}</option>`).join('')}</select></div><div class="field wide"><div id="classifierNote" class="classifier-note">We’ll suggest a topic as you type. Change it if needed.</div></div><details class="student-options"><summary>More options</summary><div class="field"><label for="location">Campus or service area</label><input id="location" maxlength="100"></div><div class="field"><label class="check-row"><input id="collective" type="checkbox"> Let other students join this concern</label></div><div class="field"><label class="check-row"><input id="confidential" type="checkbox"> Keep confidential from SRC and collaborators</label></div></details><div class="field wide"><button class="btn btn-primary" type="submit">Submit concern</button></div></form></section>`;
+
+        return `<section class="view-card student-intake">
+          <div class="intake-copy"><h3>Need help on campus?</h3><p>Tell us what happened and follow the response here.</p></div>
+          <button class="btn btn-primary" type="button" data-tab="1">Report a concern <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="view-card"><div class="view-card-head"><div><h3>Your concerns</h3><div class="view-hint">See who is helping and when to expect an update.</div></div></div>
+          <div class="case-list">${state.cases.map(studentCard).join('')||'<p class="view-hint">You haven’t reported any concerns yet.</p>'}</div>
+        </section>`;
+      }
       function renderSRC(){const visible=state.cases.filter(item=>!item.confidential);if(state.tab===1){const totals={};visible.forEach(item=>{totals[item.category]=(totals[item.category]||0)+(Number(item.participants)||1);});const max=Math.max(1,...Object.values(totals));return `<section class="view-card"><div class="view-card-head"><div><h3>Common categories</h3><div class="view-hint">Synthetic non-confidential examples only. No student-level risk profiling.</div></div></div>${Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([category,count])=>`<div class="bar-row"><span>${esc(category)}</span><span class="bar"><i style="width:${count/max*100}%"></i></span><b>${count}</b></div>`).join('')||'<div class="empty">No non-confidential preview cases yet.</div>'}</section>`;}return `<section class="view-card"><div class="view-card-head"><div><h3>Non-confidential shared concerns</h3><div class="view-hint">Confidential cases are filtered out before rendering.</div></div><span class="pill pill-green">${visible.length} SYNTHETIC CASES</span></div><div class="case-list">${visible.map(item=>`<article class="case-card" data-case="${esc(item.id)}"><div class="case-top"><div><div class="case-title">${esc(item.title)}</div><div class="case-meta">${esc(item.category)} · ${esc(item.university)}</div></div><span class="status">${esc(item.status)}</span></div><p class="case-description">${esc(item.description)}</p><div class="case-foot"><span>${item.collective?`${Number(item.participants)||1} participants`:'Individual concern'}</span><span>Owner: ${esc(item.owner||'Awaiting assignment')}</span></div><button class="mini-button" data-action="recommend">Recommend institutional engagement</button></article>`).join('')}</div></section>`;}
-      function renderManagement(){const incoming=state.cases.filter(item=>item.status!=='Resolved');const overdue=incoming.filter(item=>item.deadline&&new Date(item.deadline).getTime()<Date.now()).length;const awaiting=incoming.filter(item=>item.status==='Awaiting Student Feedback').length;const planned=incoming.filter(item=>Boolean(item.plan)).length;return `<section class="view-card"><div class="view-card-head"><div><h3>Management response overview</h3><div class="view-hint">Synthetic workload indicators. No student risk or protest scoring.</div></div><span class="pill pill-green">DEMO DATA</span></div><div class="metrics"><div class="metric"><span>OPEN CONCERNS · SIMULATED</span><b>${incoming.length}</b></div><div class="metric"><span>PAST-DUE UPDATES · SIMULATED</span><b>${overdue}</b></div><div class="metric"><span>AWAITING STUDENT FEEDBACK</span><b>${awaiting}</b></div><div class="metric"><span>ACTION PLANS RECORDED</span><b>${planned}</b></div></div></section><section class="view-card"><div class="view-card-head"><div><h3>Incoming and overdue cases</h3><div class="view-hint">Fictional queue · confidential cases are visible only in the management role.</div></div><span class="pill pill-coral">${incoming.length} OPEN</span></div><div class="case-list">${state.cases.map(managementCard).join('')}</div></section>`;}function renderSasria(){const visible=state.cases.filter(item=>!item.confidential);const categoryTotals={};visible.forEach(item=>{categoryTotals[item.category]=(categoryTotals[item.category]||0)+(Number(item.participants)||1);});const entries=Object.entries(categoryTotals).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(([,count])=>count));return `<section class="view-card"><div class="view-card-head"><div><h3>Aggregated, anonymised insights</h3><div class="view-hint">This role cannot access case titles, descriptions, references or individual timelines.</div></div><span class="pill pill-green">AGGREGATE ONLY</span></div><div class="metrics"><div class="metric"><span>NON-CONFIDENTIAL CASES · SIMULATED</span><b>${visible.length}</b></div><div class="metric"><span>PARTICIPANTS · SIMULATED</span><b>${visible.reduce((sum,item)=>sum+(Number(item.participants)||1),0)}</b></div><div class="metric"><span>STUDENT CONFIRMED · SIMULATED</span><b>${visible.filter(item=>item.resolution?.confirmed).length}</b></div><div class="metric"><span>DATA SOURCE</span><b style="font-size:12px">Browser synthetic</b></div></div><h3 style="font-size:12px;margin:16px 0 6px">Broad theme totals</h3>${entries.map(([category,count])=>`<div class="bar-row"><span>${esc(category)}</span><span class="bar"><i style="width:${count/max*100}%"></i></span><b>${count}</b></div>`).join('')||'<div class="empty">No aggregate data available.</div>'}<div class="success-message" style="margin-top:14px">Confidential records are excluded before these aggregates are calculated. Small group counts may still identify people in real systems; this preview is not a production disclosure-control system.</div><p class="view-hint" style="margin-top:8px">All figures are simulated, not institutional performance measures and not suitable for decisions about individuals.</p></section>`;}
-      function renderView(){const views={student:renderStudent,src:renderSRC,management:renderManagement,sasria:renderSasria};$('#roleView').innerHTML=`${notificationPanel(state.role)}${views[state.role]()}`;bindView();}
-      function renderRole(){const info=roleInfo[state.role];$('#platform').classList.toggle('student-mode',state.role==='student');$('#roleDescription').innerHTML=`<strong>${esc(info.name)}</strong><p>${esc(info.copy)}</p>`;$('#roleTabs').innerHTML=info.tabs.map((label,index)=>`<button type="button" class="${state.tab===index?'active':''}" data-role-tab="${index}">${esc(label)}</button>`).join('');renderView();}
-      function render(){renderRole();renderPlanner();}
+      function renderManagement(){const incoming=state.cases.filter(item=>item.status!=='Resolved');const overdue=incoming.filter(item=>item.deadline&&new Date(item.deadline).getTime()<Date.now()).length;const awaiting=incoming.filter(item=>item.status==='Awaiting Student Feedback').length;const planned=incoming.filter(item=>Boolean(item.plan)).length;return `<section class="view-card"><div class="view-card-head"><div><h3>Management response overview</h3><div class="view-hint">Synthetic workload indicators. No student risk or protest scoring.</div></div><span class="pill pill-green">DEMO DATA</span></div><div class="metrics"><div class="metric"><span>OPEN CONCERNS · SIMULATED</span><b>${incoming.length}</b></div><div class="metric"><span>PAST-DUE UPDATES · SIMULATED</span><b>${overdue}</b></div><div class="metric"><span>AWAITING STUDENT FEEDBACK</span><b>${awaiting}</b></div><div class="metric"><span>ACTION PLANS RECORDED</span><b>${planned}</b></div></div></section><section class="view-card"><div class="view-card-head"><div><h3>${state.tab===1?'Action plans':'Incoming and overdue cases'}</h3><div class="view-hint">Fictional queue · confidential cases are visible to students and university management.</div></div><span class="pill pill-coral">${incoming.length} OPEN</span></div><div class="case-list">${(state.tab===1?state.cases.filter(item=>item.plan):state.cases).map(managementCard).join('')||'<p class="view-hint">No action plans yet.</p>'}</div></section>`;}function renderSasria(){const visible=state.cases.filter(item=>!item.confidential);const categoryTotals={};visible.forEach(item=>{categoryTotals[item.category]=(categoryTotals[item.category]||0)+(Number(item.participants)||1);});const entries=Object.entries(categoryTotals).sort((a,b)=>b[1]-a[1]);const max=Math.max(1,...entries.map(([,count])=>count));return `<section class="view-card"><div class="view-card-head"><div><h3>Aggregated, anonymised insights</h3><div class="view-hint">This role cannot access case titles, descriptions, references or individual timelines.</div></div><span class="pill pill-green">AGGREGATE ONLY</span></div><div class="metrics"><div class="metric"><span>NON-CONFIDENTIAL CASES · SIMULATED</span><b>${visible.length}</b></div><div class="metric"><span>PARTICIPANTS · SIMULATED</span><b>${visible.reduce((sum,item)=>sum+(Number(item.participants)||1),0)}</b></div><div class="metric"><span>STUDENT CONFIRMED · SIMULATED</span><b>${visible.filter(item=>item.resolution?.confirmed).length}</b></div><div class="metric"><span>DATA SOURCE</span><b style="font-size:12px">Browser synthetic</b></div></div><h3 style="font-size:12px;margin:16px 0 6px">Broad theme totals</h3>${entries.map(([category,count])=>`<div class="bar-row"><span>${esc(category)}</span><span class="bar"><i style="width:${count/max*100}%"></i></span><b>${count}</b></div>`).join('')||'<div class="empty">No aggregate data available.</div>'}<div class="success-message" style="margin-top:14px">Confidential records are excluded before these aggregates are calculated. Small group counts may still identify people in real systems; this preview is not a production disclosure-control system.</div><p class="view-hint" style="margin-top:8px">All figures are simulated, not institutional performance measures and not suitable for decisions about individuals.</p></section>`;}
+
+
+      function studentOverview(){
+        const open = state.cases.filter(item=>item.status!=='Resolved');
+        const awaiting = open.filter(item=>item.status==='Awaiting Student Feedback');
+        const latest = items => [...items].sort((a,b)=>
+          Date.parse(b.updates?.at(-1)?.at || b.createdAt)-Date.parse(a.updates?.at(-1)?.at || a.createdAt)
+        )[0];
+        const featured = latest(awaiting) || latest(open) || latest(state.cases);
+        const needsReply = featured?.status==='Awaiting Student Feedback';
+        const card = featured ? `
+          <div class="student-follow-title">
+            <div><span class="student-caption">${needsReply?'Your feedback is needed':'Latest case activity'}</span><h3>${esc(featured.title)}</h3></div>
+            <span class="student-state ${needsReply?'student-state-pending':''}">${esc(featured.status)}</span>
+          </div>
+          <dl class="student-case-facts">
+            <div><dt>Who’s helping</dt><dd>${esc(featured.owner||'Being assigned')}</dd></div>
+            <div><dt>${featured.resolution?.confirmed?'Confirmed on':'Next update'}</dt><dd>${esc(prettyDate(featured.resolution?.at||featured.deadline))}</dd></div>
+          </dl>
+          <a class="student-text-link" href="/student/concerns#case-${esc(featured.id)}">${needsReply?'Review the response':'View case updates'} <span aria-hidden="true">→</span></a>`
+          : `<div class="student-follow-title"><div><span class="student-caption">My concerns</span><h3>No concerns yet</h3></div></div><p>When you submit a concern, its status and next update will appear here.</p>`;
+        return `<section class="student-feature">
+          <div class="student-feature-copy">
+            <h2>Campus concerns,<br>made easier to raise.</h2>
+            <p>Tell us what’s happening with funding, residence, or another campus service. See who’s helping and what happens next.</p>
+            <div class="student-feature-actions">
+              <a class="btn btn-primary" href="/student/report">Start a report <span aria-hidden="true">→</span></a>
+              <a class="student-secondary-link" href="/student/concerns">My concerns</a>
+            </div>
+          </div>
+        </section>
+        <div class="student-overview-grid">
+          <section class="dashboard-card student-follow">${card}</section>
+          <section class="dashboard-card student-guide">
+            <h3>After you report</h3>
+            <ol><li><span>1</span>We show who’s handling it.</li><li><span>2</span>You can follow their updates.</li><li><span>3</span>You decide if it’s resolved.</li></ol>
+            <a class="student-text-link" href="/student/help">Help and privacy <span aria-hidden="true">→</span></a>
+          </section>
+        </div>`;
+      }
+      function studentHelp(){
+        return `<section class="view-card portal-help-card">
+          <h3>What happens after I report?</h3><ol><li><b>Submit.</b> Describe the concern and review the suggested topic.</li><li><b>Follow the response.</b> Your case shows the team responsible and the next update.</li><li><b>Tell us if it helped.</b> When a solution is proposed, confirm it or ask for more help.</li></ol>
+          <h3>Who can see my concern?</h3><p>Confidential concerns stay out of the SRC workspace and collaborator figures. The university management demo role can act on confidential reports.</p>
+          <p>This demo uses fictional cases. For urgent help or a formal complaint, contact your university directly.</p>
+          <a class="btn btn-primary" href="/student/report">Report a concern</a>
+        </section>`;
+      }
+      function managementOverview(){
+        return `<div class="portal-actions">
+          <a class="dashboard-card portal-action" href="/management/cases"><span class="portal-action-icon">${dashboardIcons.list}</span><h3>Case queue</h3><p>Assign concerns, set response dates and propose resolutions.</p><span class="portal-action-link">Open queue <span aria-hidden="true">→</span></span></a>
+          <a class="dashboard-card portal-action" href="/management/plans"><span class="portal-action-icon">${dashboardIcons.check}</span><h3>Action plans</h3><p>Review the owners, deadlines and steps already recorded.</p><span class="portal-action-link">View plans <span aria-hidden="true">→</span></span></a>
+        </div>`;
+      }
+      function renderView(){const views={student:renderStudent,src:renderSRC,management:renderManagement,sasria:renderSasria};$('#roleView').innerHTML=`${route==='/student'?studentOverview():route==='/student/help'?studentHelp():route==='/management'?managementOverview():views[state.role]()}`;$('#roleView').querySelectorAll('.status').forEach(badge=>{badge.dataset.tone=badge.textContent==='Resolved'?'done':badge.textContent==='Awaiting Student Feedback'?'pending':'active';});applyCaseSearch();renderDashboard();bindView();}
+      function renderRole(){const info=roleInfo[state.role];const management=route==='/management';$('#platform').dataset.role=state.role;$('#dashboardTitle').textContent=page[2];document.title=page[2]+' | Tharollo AI';$('#dashboardKpis').hidden=!management;$('#dashboardDonuts').hidden=!management;$('#notificationBell').hidden=state.role==='sasria';$('#dashboardRail').hidden=['sasria','student'].includes(state.role);$('#dashboardDate').hidden=!management;$('#caseSearch').closest('label').hidden=['sasria','student'].includes(state.role);$('#roleDescription').innerHTML=`<p>${esc(info.copy)}</p>`;$('#roleTabs').innerHTML=rolePages[state.role].map(([href,label,symbol])=>`<a href="${href}" ${href===route?'aria-current="page"':''}>${workspaceIcons[symbol]||dashboardIcons[symbol]}${label}</a>`).join('');renderView();}
+      function render(){if(page)renderRole();renderPlanner();}
       function renderPlanner(){const category=$('#planCategory').value;const publicCases=state.cases.filter(item=>!item.confidential);const matches=publicCases.filter(item=>item.category===category);const participants=matches.reduce((sum,item)=>sum+(Number(item.participants)||1),0);const days=Number($('#planDays').value);$('#planCases').textContent=matches.length;$('#planParticipants').textContent=participants;$('#planDaysLabel').textContent=`${days} working ${days===1?'day':'days'}`;$('#planTarget').textContent=`${days} day${days===1?'':'s'}`;}
       function bindView(){
-        $('#roleView').querySelectorAll('[data-tab="1"]').forEach(button=>button.addEventListener('click',()=>{state.tab=1;renderRole();}));
-        const form=$('#reportForm');if(form){$('#description').addEventListener('input',updateSuggestion);$('#reportForm').addEventListener('submit',handleReport);}
+        $('#roleView').querySelectorAll('[data-tab="1"]').forEach(button=>button.addEventListener('click',()=>location.assign('/student/report')));
+        const form=$('#reportForm');if(form){$('#description').addEventListener('input',updateSuggestion);form.addEventListener('submit',handleReport);$('#reportChannel').addEventListener('change',()=>{const sim=$('#reportChannel').value==='whatsapp';$('#whatsappConsent').hidden=!sim;$('#consentToSimulate').required=sim;$('#confidential').disabled=sim;$('#collective').disabled=sim;});}
       }
-      function updateSuggestion(){const suggestion=classifier($('#description').value);$('#classifierNote').innerHTML=`Keyword baseline suggests <b>${esc(suggestion)}</b>. Not a trained AI model. Review or correct the category.`;$('#category').value=suggestion;}
-      function handleReport(event){event.preventDefault();const title=$('#reportTitle').value.trim();const description=$('#description').value.trim();if(!title||description.length<12)return;const confidential=$('#confidential').checked;const item={id:`THG-${String(Date.now()).slice(-6)}`,title,university:$('#university').value,category:$('#category').value,description,location:$('#location').value.trim(),confidential,collective:$('#collective').checked,participants:1,status:'Submitted',createdAt:new Date().toISOString(),owner:'',deadline:dateAt(3),updates:[],messages:[],notifications:[],plan:null,resolution:null};addUpdate(item,'Student','Submitted','Concern submitted by a student.','Submitted');addUpdate(item,'Student','Classified',`Student reviewed category: ${item.category}.`,'Classified');state.cases.unshift(item);persist();state.tab=0;render();toast(`Synthetic concern saved as ${item.id}.`);}
+      function updateSuggestion(){const suggestion=classifier($('#description').value);$('#classifierNote').innerHTML=`Suggested topic: <b>${esc(suggestion)}</b>. Change it if needed.`;$('#category').value=suggestion;}
+      function handleReport(event){event.preventDefault();const title=$('#reportTitle').value.trim();const description=$('#description').value.trim();if(!title||description.length<12)return;const whatsapp=$('#reportChannel').value==='whatsapp';if(whatsapp&&!$('#consentToSimulate').checked)return;const confidential=whatsapp||$('#confidential').checked;const item={channel:whatsapp?'WhatsApp simulation':'Web form',id:`THG-${String(Date.now()).slice(-6)}`,title,university:$('#university').value,category:$('#category').value,description,location:$('#location').value.trim(),confidential,collective:!whatsapp&&$('#collective').checked,participants:1,status:'Submitted',createdAt:new Date().toISOString(),owner:'',deadline:dateAt(3),updates:[],messages:[],notifications:[],plan:null,resolution:null};addUpdate(item,'Student','Submitted',whatsapp?'Concern submitted via the WhatsApp simulation.':'Concern submitted by a student.','Submitted');addUpdate(item,'Student','Classified',`Student reviewed category: ${item.category}.`,'Classified');state.cases.unshift(item);persist();sessionStorage.setItem('tharollo-student-notice',`Concern submitted. Your reference is ${item.id}.`);location.assign('/student/concerns');}
       function handleAction(button){const card=button.closest('[data-case]');const item=state.cases.find(candidate=>candidate.id===card?.dataset.case);if(!item)return;const action=button.dataset.action;if(action==='join'){item.participants=(Number(item.participants)||1)+1;addUpdate(item,'Student','Collective update','A student joined this collective concern.');notify(item,'University management','A student joined a collective concern.');toast('Joined the synthetic collective concern.');}else if(action==='message'){const message=prompt('Write a fictional message to university management. Do not include personal details:');if(!message?.trim())return;item.messages.push({by:'Student',text:message.trim(),at:new Date().toISOString()});addUpdate(item,'Student','Student message','A student sent a message to university management.');toast('Message added to this browser preview.');}else if(action==='confirm'){item.resolution={confirmed:true,at:new Date().toISOString()};addUpdate(item,'Student','Resolved','Student confirmed that the concern was resolved.','Resolved');toast('Student-confirmed resolution recorded.');}else if(action==='reopen'){item.resolution={confirmed:false,at:new Date().toISOString()};addUpdate(item,'Student','Under Review','Student said the concern still needs attention.','Under Review');toast('Case returned for further attention.');}else if(action==='recommend'){addUpdate(item,'SRC representative','SRC recommendation','SRC recommended institutional engagement.');toast('Recommendation recorded in the preview timeline.');}persist();render();}
-      function handleManagementSubmit(event){event.preventDefault();const form=event.currentTarget;const item=state.cases.find(candidate=>candidate.id===form.dataset.manageCase);if(!item)return;const values=new FormData(form);const owner=String(values.get('owner')||'').trim();const due=String(values.get('deadline')||'');const status=String(values.get('status')||item.status);const response=String(values.get('response')||'').trim();const steps=String(values.get('plan')||'').split('\n').map(step=>step.trim()).filter(Boolean);if(!owner||!due){toast('Add a responsible unit and response date.');return;}const ownerChanged=owner!==item.owner;item.owner=owner;item.deadline=new Date(`${due}T17:00:00`).toISOString();if(ownerChanged)addUpdate(item,'University management','Assigned',`Assigned to ${owner}.`,'Assigned');if(status!==item.status)addUpdate(item,'University management',status,`Case status updated to ${status}.`,status);if(response){item.messages.push({by:'University management',text:response,at:new Date().toISOString()});addUpdate(item,'University management','Management response',response,item.status);}if(steps.length){item.plan={owner,due:item.deadline,steps};addUpdate(item,'University management','Action Plan','An action plan was recorded with an owner, due date and steps.',STATUSES.indexOf(item.status)<STATUSES.indexOf('Action Plan')?'Action Plan':item.status);}persist();render();toast('Ownership and update saved in this browser preview.');}
-      function syncWorkflowStages(){document.querySelectorAll('[data-demo-role]').forEach(button=>{const active=button.dataset.demoRole===state.role||(button.dataset.demoRole==='management'&&state.role==='src');if(active)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});}
-function handleRoleChange(){state.role=$('#roleSelect').value;state.tab=0;renderRole();syncWorkflowStages();}
+      function handleManagementSubmit(event){event.preventDefault();const form=event.target;const item=state.cases.find(candidate=>candidate.id===form.dataset.manageCase);if(!item)return;const values=new FormData(form);const owner=String(values.get('owner')||'').trim();const due=String(values.get('deadline')||'');const status=String(values.get('status')||item.status);const response=String(values.get('response')||'').trim();const steps=String(values.get('plan')||'').split('\n').map(step=>step.trim()).filter(Boolean);if(!owner||!due){toast('Add a responsible unit and response date.');return;}const ownerChanged=owner!==item.owner;item.owner=owner;item.deadline=new Date(`${due}T17:00:00`).toISOString();if(ownerChanged)addUpdate(item,'University management','Assigned',`Assigned to ${owner}.`,'Assigned');if(status!==item.status){const update=status==='Awaiting Student Feedback'?'University management proposed a resolution and requested student confirmation.':`Case status updated to ${status}.`;addUpdate(item,'University management',status,update,status);}if(response){item.messages.push({by:'University management',text:response,at:new Date().toISOString()});addUpdate(item,'University management','Management response',response,item.status);}if(steps.length){item.plan={owner,due:item.deadline,steps};addUpdate(item,'University management','Action Plan','An action plan was recorded with an owner, due date and steps.',STATUSES.indexOf(item.status)<STATUSES.indexOf('Action Plan')?'Action Plan':item.status);}persist();render();toast('Ownership and update saved in this browser preview.');}
+      function handleRoleChange(){location.assign(rolePages[$('#roleSelect').value][0][0]);}
       $('#roleSelect').addEventListener('change',handleRoleChange);
-      document.querySelectorAll('[data-demo-role]').forEach(button=>button.addEventListener('click',()=>{document.querySelector('#roleSelect').value=button.dataset.demoRole;handleRoleChange();const target=button.dataset.demoTarget==='collaboration'?'collaboration':'platform';document.getElementById(target).scrollIntoView({behavior:'smooth'});}));
-      $('#roleTabs').addEventListener('click',event=>{const button=event.target.closest('[data-role-tab]');if(button){state.tab=Number(button.dataset.roleTab);renderRole();}});
       $('#roleView').addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(button)handleAction(button);});
-      $('#roleView').addEventListener('submit',event=>{if(event.target.matches('[data-manage-case]'))handleManagementSubmit(event);if(event.target.id==='reportForm')handleReport(event);});
+      $('#roleView').addEventListener('submit',event=>{if(event.target.matches('[data-manage-case]'))handleManagementSubmit(event);});
       $('#planCategory').addEventListener('change',renderPlanner);$('#planDays').addEventListener('input',renderPlanner);
-      $('#createDraft').addEventListener('click',()=>{const category=$('#planCategory').value;const cases=state.cases.filter(item=>!item.confidential&&item.category===category);const participants=cases.reduce((sum,item)=>sum+(Number(item.participants)||1),0);const days=Number($('#planDays').value);$('#planDraft').value=[`Tharollo AI · synthetic action brief`,'',`Theme: ${category}`,`Fictional preview: ${cases.length} non-confidential case records representing ${participants} simulated participants.`,`Historical context: supplied EDA recorded resolution in 57% of cases where negotiation was noted (n=23) and 21% where public statements were noted (n=68). Descriptive association only; not causal.`,'','Suggested coordination steps:','1. Ask the responsible university unit to review the service issue and name an owner.',`2. Agree a student update within ${days} working ${days===1?'day':'days'}.`,'3. Review feedback with affected students; mark resolved only when students confirm.','If collaborators use this insight, share aggregate anonymised themes only.','','Synthetic local draft. No email, external alert or institutional action is sent.'].join('\n');$('#draftStatus').textContent='Action brief generated in this browser only. Nothing was sent or saved externally.';});$('#resetData').addEventListener('click',()=>{if(!confirm('Reset this browser’s synthetic Tharollo preview cases?'))return;state.cases=seedCases();persist();state.tab=0;render();toast('Synthetic preview data reset.');});
-      $('#mobileToggle').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));$('#navLinks').addEventListener('click',event=>{if(event.target.tagName==='A')$('#navLinks').classList.remove('open');});
-      const mainNav=document.querySelector('#navLinks');
-      const navTargets=['home','how','platform','collaboration'].map(id=>document.getElementById(id)).filter(Boolean);
-      function syncActiveNav(){let active=navTargets[0];for(const section of navTargets){if(section.getBoundingClientRect().top<=150)active=section;}document.querySelector(".header").classList.toggle("is-scrolled",window.scrollY>60);document.querySelector(".header").classList.toggle("over-hero",document.querySelector(".hero#home").getBoundingClientRect().bottom>80&&window.scrollY>80);mainNav.querySelectorAll('a[href^="#"]').forEach(link=>{if(link.getAttribute('href')==='#'+active.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}
-      mainNav.addEventListener('click',event=>{const link=event.target.closest('a[href^="#"]');if(!link)return;mainNav.querySelectorAll('a').forEach(item=>item.removeAttribute('aria-current'));link.setAttribute('aria-current','location');});
-      window.addEventListener('scroll',syncActiveNav,{passive:true});window.addEventListener('resize',syncActiveNav);syncActiveNav();      window.addEventListener('tharollo-gemini-update',render);
-      const appStage=$('#platform');document.querySelectorAll('.workflow-stages').forEach((bar,index)=>{if(index>0)bar.remove();});
-      render();syncWorkflowStages();if(location.hash==="#platform")appStage.scrollIntoView({block:"start"});
+      $('#createDraft').addEventListener('click',()=>{const category=$('#planCategory').value;const cases=state.cases.filter(item=>!item.confidential&&item.category===category);const participants=cases.reduce((sum,item)=>sum+(Number(item.participants)||1),0);const days=Number($('#planDays').value);$('#planDraft').value=[`Tharollo AI · synthetic action brief`,'',`Theme: ${category}`,`Fictional preview: ${cases.length} non-confidential case records representing ${participants} simulated participants.`,`Historical context: supplied EDA recorded resolution in 57% of cases where negotiation was noted (n=23) and 21% where public statements were noted (n=68). Descriptive association only; not causal.`,'','Suggested coordination steps:','1. Ask the responsible university unit to review the service issue and name an owner.',`2. Agree a student update within ${days} working ${days===1?'day':'days'}.`,'3. Review feedback with affected students; mark resolved only when students confirm.','If collaborators use this insight, share aggregate anonymised themes only.','','Synthetic local draft. No email, external alert or institutional action is sent.'].join('\n');$('#draftStatus').textContent='Action brief generated in this browser only. Nothing was sent or saved externally.';});$('#resetData').addEventListener('click',()=>{if(!confirm('Reset this browser’s synthetic Tharollo preview cases?'))return;state.cases=seedCases();persist();render();toast('Synthetic preview data reset.');});
+
+      const roleCases = () => ['src','sasria'].includes(state.role)
+        ? state.cases.filter(item=>!item.confidential)
+        : state.cases;
+      const percent = (count,total) => total ? Math.round(count / total * 100) : 0;
+      const newestFirst = (a,b) => Date.parse(b.at)-Date.parse(a.at);
+      const workspaceIcons = {"plus":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14m-7-7h14\"/></svg>","help":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1.8-1.1 1.6m0 3h.01\"/></svg>","folder":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>","chart":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4v16h16M8 15v-4m4 4V8m4 7v-5\"/></svg>","plan":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"14\" height=\"16\" rx=\"2\"/><path d=\"M9 5V3h6v2m-6 6 2 2 4-4m-6 8h6\"/></svg>"};
+      const dashboardIcons = {"check":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4 12 5 5L20 6\"/></svg>","grid":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>","clock":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>","alert":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8v5m0 3h.01M12 3l10 17H2z\"/></svg>","list":"<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01\"/></svg>"};
+      function donut(title, count, total, description, tone='') {
+        const value=percent(count,total);
+        return `<article class="dashboard-card dashboard-donut"><div><h3>${title}</h3><p>${count} of ${total} ${description}</p></div>
+          <svg viewBox="0 0 100 100" role="img" aria-label="${total ? value+' percent' : 'No cases'}">
+            <circle cx="50" cy="50" r="42" />
+            ${count ? `<circle class="progress ${tone}" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${value} 100" transform="rotate(-90 50 50)" />` : ''}
+            <text x="50" y="51" text-anchor="middle" dominant-baseline="middle">${total ? value+'%' : '—'}</text>
+          </svg></article>`;
+      }
+      function renderDashboard(){
+        const cases=roleCases();
+        const now=new Date();
+        const month = date => {
+          const at=new Date(date);
+          return at.getFullYear()===now.getFullYear() && at.getMonth()===now.getMonth();
+        };
+        const confirmed=cases.filter(item=>item.status==='Resolved' && item.resolution?.confirmed);
+        const thisMonth=confirmed.filter(item=>month(item.resolution.at)).length;
+        const covered=cases.filter(item=>item.plan?.steps?.length).length;
+        const ackMinutes=cases.flatMap(item=>{
+          const ack=item.updates?.find(update=>update.by==='University management');
+          const elapsed=(Date.parse(ack?.at)-Date.parse(item.createdAt))/60000;
+          return elapsed>=0 ? [elapsed] : [];
+        });
+        const average=ackMinutes.reduce((sum,min)=>sum+min,0)/(ackMinutes.length||1);
+        const ackLabel=ackMinutes.length ? (average<60 ? Math.round(average)+' min' : (average/60).toFixed(1)+' h') : '—';
+        const overdue=cases.flatMap(item=>{
+          if(item.status==='Resolved')return [];
+          const commitments=new Map();
+          for(const [kind,due] of [['Response due',item.deadline],['Action plan due',item.plan?.due]]){
+            if(!due || !(Date.parse(due)<now.getTime()))continue;
+            const key=Date.parse(due);
+            commitments.set(key,{item,due,kind:commitments.has(key)?'Response and action plan due':kind});
+          }
+          return [...commitments.values()];
+        }).sort((a,b)=>Date.parse(a.due)-Date.parse(b.due));
+        const kpis=[
+          ['Student-confirmed resolutions',thisMonth,now.toLocaleDateString('en-ZA',{month:'long',year:'numeric'}),'check'],
+          ['Resolution rate',cases.length?percent(confirmed.length,cases.length)+'%':'—',`${confirmed.length} of ${cases.length} cases`,'grid'],
+          ['Avg acknowledgement',ackLabel,`${ackMinutes.length} cases with a university update`,'clock'],
+          ['Overdue commitments',overdue.length,'Past-due updates or plans','alert'],
+        ];
+        $('#dashboardKpis').innerHTML=kpis.map(([label,value,detail,symbol])=>`<article class="dashboard-card dashboard-metric"><span>${label}</span><i>${dashboardIcons[symbol]}</i><b>${value}</b><small>${detail}</small></article>`).join('');
+        $('#dashboardDonuts').innerHTML=donut('Resolution rate',confirmed.length,cases.length,'cases confirmed','complete')
+          +donut('Intervention coverage',covered,cases.length,'cases have a plan');
+
+        const aggregate=state.role==='sasria';
+        const recipient=state.role==='student'?'Student':roleInfo[state.role].name;
+        const notes=aggregate ? [] : cases
+          .flatMap(item=>(item.notifications||[]).filter(note=>note.to===recipient && (!item.confidential||state.role==='student')))
+          .sort(newestFirst).slice(0,5);
+        const activity=state.role!=='management' ? [] : cases.flatMap(item=>(item.updates||[]).map(update=>({item,...update})))
+          .sort(newestFirst).slice(0,5);
+        const aggregateMessage='Individual case details are unavailable in this role.';
+        const railPanel=(id,title,items,empty)=>`<section class="dashboard-card" id="${id}" tabindex="-1" aria-labelledby="${id}Title"><h3 id="${id}Title">${title}</h3>${items.length?`<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>`:`<p>${empty}</p>`}</section>`;
+        $('#dashboardRail').innerHTML=railPanel('notificationsPanel','Notifications',notes.map(note=>`<b>${esc(note.caseId)}</b><span>${esc(note.text)}</span>`),aggregate?aggregateMessage:'No notifications for this role.')
+          + (state.role==='management' ? railPanel('overduePanel','Overdue commitments',aggregate?[]:overdue.slice(0,5).map(({item,due,kind})=>`<b>${esc(item.title)}</b><span class="late">${kind} · ${esc(prettyDate(due))}</span>`),aggregate?aggregateMessage:'No overdue commitments.')
+          +railPanel('activityPanel','Recent case activity',activity.map(({item,type,at})=>`<b>${esc(item.title)}</b><span>${esc(type)} · ${esc(prettyDate(at))}</span>`),aggregate?aggregateMessage:'No case activity yet.') : '');
+        const bell=$('#notificationBell');
+        if(notes.length)bell.dataset.count=notes.length;
+        else delete bell.dataset.count;
+        bell.setAttribute('aria-label',notes.length?`View notifications (${notes.length} recent)`:'View notifications');
+      }
+
+      function applyCaseSearch(){
+        const query=$('#caseSearch').value.trim().toLocaleLowerCase();
+        const cards=[...$('#roleView').querySelectorAll('[data-case]')];
+        const ids=new Set(roleCases().filter(item=>[item.id,item.title,item.category,item.status]
+          .some(value=>String(value||'').toLocaleLowerCase().includes(query))).map(item=>item.id));
+        cards.forEach(card=>{card.hidden=Boolean(query)&&!ids.has(card.dataset.case);});
+        const status=$('#searchStatus');
+        status.hidden=!query;
+        const matches=cards.filter(card=>!card.hidden).length;
+        status.textContent=state.role==='sasria'?'Case search is unavailable in aggregate view.'
+          : !cards.length?'Case search is available from the case list.'
+          : `${matches} matching ${matches===1?'case':'cases'}`;
+      }
+      function applyTheme(dark){
+        document.documentElement.dataset.theme=dark?'dark':'light';
+        $('#themeToggle').setAttribute('aria-pressed',String(dark));
+      }
+      const prefersDark=matchMedia('(prefers-color-scheme: dark)');
+      let savedTheme;
+      try{savedTheme=localStorage.getItem('tharollo-theme');}catch{}
+      applyTheme(savedTheme ? savedTheme==='dark' : prefersDark.matches);
+      prefersDark.addEventListener('change',event=>{if(!savedTheme)applyTheme(event.matches);});
+      $('#themeToggle').addEventListener('click',()=>{
+        const dark=document.documentElement.dataset.theme!=='dark';
+        savedTheme=dark?'dark':'light';
+        try{localStorage.setItem('tharollo-theme',savedTheme);}catch{}
+        applyTheme(dark);
+      });
+      $('#dashboardDate').textContent=new Date().toLocaleDateString('en-ZA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+      $('#caseSearch').addEventListener('input',applyCaseSearch);
+      $('#notificationBell').addEventListener('click',()=>{const rail=$('#dashboardRail');rail.hidden=false;$('#notificationsPanel').focus();});
+      function syncDashboardNav(){
+        const target=location.pathname;
+        document.querySelectorAll('.dashboard-nav a').forEach(link=>{
+          if(link.getAttribute('href')===target)link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+      window.addEventListener('hashchange',syncDashboardNav);
+      syncDashboardNav();
+      const publicNav=$('#navLinks');
+      $('#mobileToggle').setAttribute('aria-expanded','false');
+      $('#mobileToggle').addEventListener('click',()=>{
+        const open=publicNav.classList.toggle('open');
+        $('#mobileToggle').setAttribute('aria-expanded',String(open));
+      });
+      publicNav.addEventListener('click',event=>{
+        if(!event.target.closest('a'))return;
+        publicNav.classList.remove('open');
+        $('#mobileToggle').setAttribute('aria-expanded','false');
+      });
+      function stylePublicHeader(){
+        $('.header').classList.toggle('is-scrolled',window.scrollY>60);
+        $('.header').classList.toggle('over-hero',!page&&$('#home').getBoundingClientRect().bottom>80&&window.scrollY>80);
+      }
+      window.addEventListener('scroll',stylePublicHeader,{passive:true});
+      stylePublicHeader();
+
+      window.addEventListener('tharollo-gemini-update',render);
+      const appStage=$('#platform');
+      if(page){
+        document.documentElement.dataset.screen='portal';
+        document.querySelectorAll('[data-public]').forEach(section=>{section.hidden=true;});
+        appStage.hidden=false;
+        $('#roleSelect').value=state.role;
+        if(route==='/collaborators/planning'){
+          $('#workspaceGrid').hidden=true;
+          const planner=$('#collaboration');
+          planner.hidden=false;
+          $('.dashboard-main').append(planner);
+        }
+      }
+      render();
+      if(route==='/student/concerns'){
+        const notice=sessionStorage.getItem('tharollo-student-notice');
+        if(notice){sessionStorage.removeItem('tharollo-student-notice');toast(notice);}
+        if(location.hash.startsWith('#case-'))document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
+      }
+      if(!page && location.hash==='#platform')location.replace('/student');
+      if(!page && location.hash==='#collaboration')location.replace('/collaborators/planning');
     })();
   </script>
 </body>

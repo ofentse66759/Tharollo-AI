@@ -1,14 +1,38 @@
 {
-  "name": "tharollo-ai-demo",
-  "version": "0.1.0",
+  "name": "tharollo-ai",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "dev": "node frontend/server.mjs 4176",
-    "check": "node --check frontend/server.mjs && node --check frontend/src/app.js && node --check frontend/src/store.js && node --check frontend/src/classifier.js && node --check frontend/src/components/case-card.js && node --check frontend/src/views/student.js && node --check frontend/src/views/src.js && node --check frontend/src/views/management.js && node --check frontend/src/views/sasria.js && node --check backend/scripts/validate_research_data.mjs && node --check backend/scripts/ingest_historical.mjs",
-    "validate:data": "node backend/scripts/validate_research_data.mjs",
-    "reproduce:eda": "node backend/analytics/eda.mjs",
-    "ingest:historical": "node backend/scripts/ingest_historical.mjs"
+    "dev": "next dev --hostname 127.0.0.1 --port 4176",
+    "build": "next build --turbopack",
+    "start": "next start --hostname 127.0.0.1 --port 4176",
+    "check": "tsc --noEmit",
+    "dev:legacy": "node frontend/server.mjs 4177",
+    "evaluate:sasria": "node backend/scripts/evaluate_sasria.mjs",
+    "reproduce:eda": "node backend/analytics/eda.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "clsx": "^2.1.1",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.577.0",
+    "next": "^15.5.29",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.8.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.0"
   }
 }

@@ -1,42 +1,42 @@
-# Tharollo AI · Student grievance-resolution demonstration
+# Tharollo AI
 
-Tharollo AI is a public-site prototype showing how a student concern can move from reporting and classification to coordinated institutional action and a student-confirmed outcome. **It is a demonstration, not a production service.** All cases and performance figures shown in the demo are fictional and synthetic.
+Listen. Connect. Resolve.
+
+Tharollo AI is a Next.js 15 prototype by The AI Whisperers (SMU) for the DIRISA Student Datathon Challenge 2026. It connects student reporting, SRC and university response, authorised external collaboration and Sasria aggregate insights. The research workspace is separate from the student experience.
 
 ## Run locally
 
-1. Install Node.js 20 or newer.
-2. In VS Code, open this project folder and run `npm run dev` in the integrated terminal (or use the existing VS Code task).
-3. Open <http://localhost:4176>.
+Use Node.js 20 or newer.
 
-The interactive demonstration saves synthetic case data in this browser's `localStorage`. It does not submit cases to the server. Use **Reset demo data** in the demo to restore the fictional examples, or clear this site's browser data to remove locally created cases. The server continues to provide a read-only historical research summary from the supplied files. The research corpus and browser demo data are separate.
+```powershell
+npm ci
+npm run dev
+```
 
-## Demo roles
+Open http://127.0.0.1:4176. Choose a fictional role at `/login`.
 
-- **Students:** create individual or collective concerns, mark a concern confidential, correct the keyword category suggestion, join shared concerns, view timelines, message management and confirm or question a resolution.
-- **SRC representatives:** view non-confidential cases, inspect synthetic category patterns and record an engagement recommendation.
-- **University management:** view incoming and overdue cases, assign a responsible unit and deadline, update status, respond to students and create action plans with an owner, due date and steps.
-- **Sasria representatives:** view aggregated synthetic insights only. This role cannot open individual cases. Confidential cases are excluded from SRC and Sasria views.
+```powershell
+npm run check
+npm run build
+npm start
+```
 
-Case updates create role-relevant notifications inside the demonstration. Status and timeline entries include Submitted, Classified, Assigned, Under Review, Action Plan, Awaiting Student Feedback and Resolved. The success measure is cases students confirm as resolved each month.
+The App Router, in-repository styles and locally bundled Inter support Vercel's standard Next.js deployment. Import the repository into Vercel with its Next.js preset and default install/build settings. The optional `NEXT_PUBLIC_API_BASE_URL` only needs to be set if connecting a compatible service.
 
-## Rights, privacy and limits
+## Demonstration
 
-- Do not enter real personal information or real grievance details. This prototype has no secure authentication or production case protections.
-- Confidential demo cases are not shown to SRC or Sasria. The demo does not collect political affiliation, score protest risk or monitor political activity. Peaceful protest remains a legitimate right.
-- The category helper is a transparent keyword baseline, not a trained AI model or institutional decision-maker.
-- There are no official integrations with universities, NSFAS or DHET. The demo does not submit an official complaint or guarantee a response.
-- Historical research is source-based but incomplete and descriptive. It is not a census, an estimate of prevalence or evidence of current institutional performance. Historical data is not merged with synthetic demo figures.
+1. Sign in as Student and report an unpaid NSFAS allowance affecting accommodation. Review suggested topics, check the matching community concern, and join it or submit a new fictional report.
+2. Switch to University Management, open the grievance queue, assign a responsible team and deadline, record a commitment, and propose a resolution with formal next steps.
+3. Switch back to Student, open the concern and confirm the outcome or ask for further help.
+4. As Sasria, review aggregate service-response delays, compare the 2016 reported-loss snapshot, or run an illustrative financial scenario.
+5. As Administrator, see the monthly confirmed-resolution measure, browse research datasets and review the planned model pipeline.
 
-## Historical research source
+The SRC role can create assisted reports with consent, prepare a reviewed memorandum and schedule engagement. External stakeholders see only assigned, non-confidential cases in their organisation's referral queue.
 
-The read-only `/api/historical-analytics` endpoint recalculates analysis from local historical research files when available. Research datasets and source documents are not included in this source repository; add approved files locally to enable historical analysis. Its source coverage, verification status, limitations and provenance are shown separately on the Research section. Missing local research files do not affect the synthetic demonstration.
+## Data and services
 
-## Project structure
-
-- `frontend/index.html` and `frontend/styles.css` — public information site and responsive visual system.
-- `frontend/src/app.js` — demo orchestration, role switching and browser events.
-- `frontend/src/views/` — role-specific Student, SRC, University Management and Sasria views.
-- `frontend/src/components/case-card.js` — shared case, timeline, action and metrics components.
-- `frontend/src/store.js` and `frontend/src/classifier.js` — browser-only synthetic data and explainable keyword baseline.
-- `frontend/server.mjs` — local static server and read-only historical research endpoint. Earlier server-backed grievance write routes return `410 Gone`.
-- `backend/` and `FROM_NOISE_TO_NARRATIVE/` — supplied historical/research materials and legacy project assets.
+- `types/`, `data/`, `services/` and `lib/` define typed records, reference data, the mock service contract and shared helpers.
+- `components/layout/app-provider.tsx` owns the fictional case state and role in browser storage. Route layouts demonstrate role-based navigation. They do not provide production-grade security. Use synthetic information only. Attachments are represented by filenames.
+- The optional service adapter supports `POST /demo/session`, `/classify`, `/evidence/match` and `/grievances`. Deployment with real data requires server-side identity, permission checks, a private data store and secure uploads. The UI prototype does not implement those services.
+- Historical cases identify their sources, verification and limitations. The 2016 reported-loss snapshot comes from [SAnews/DHET](https://www.sanews.gov.za/node/30536). SASRIA supplementary records stay offline for model work and testing.
+- The earlier HTML demo is retained under `frontend/` and can be run separately with `npm run dev:legacy` on port 4177. Storage is separate from the Next.js prototype.

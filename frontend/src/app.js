@@ -355,15 +355,7 @@ window.addEventListener('tharollo-update', () => {
   renderPlanningAggregate();
 });
 
-fetch('/api/historical-analytics')
-  .then((response) => response.ok ? response.json() : Promise.reject(new Error('Historical research unavailable')))
-  .then((data) => {
-    const coverage = data.coverage;
-    $('#researchFacts').textContent = `Historical research is recalculated from the supplied curated files: ${Number(coverage.cleanedRows).toLocaleString()} cleaned rows, including ${Number(coverage.verifiedClusters).toLocaleString()} verified event clusters across ${coverage.universities} listed universities. These are historical source records, not current student reports. ${data.provenance ?? ''}`;
-  })
-  .catch(() => {
-    $('#researchFacts').textContent = 'Project historical analytics are unavailable in this preview. Historical evidence remains separate from all synthetic preview cases.';
-  });
+if ($('#researchFacts')) $('#researchFacts').textContent = 'Research data is used for offline model evaluation only.';
 
 render();
 renderPlanningAggregate();
