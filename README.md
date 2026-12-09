@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4176. Choose a fictional role at `/login`.
+Open http://127.0.0.1:4176. Choose a fictional role at `/login`. Browse campus listings and their sources at `/universities`.
 
 ```powershell
 npm run check
@@ -21,11 +21,11 @@ npm run build
 npm start
 ```
 
-The App Router, in-repository styles and locally bundled Inter support Vercel's standard Next.js deployment. Import the repository into Vercel with its Next.js preset and default install/build settings. The optional `NEXT_PUBLIC_API_BASE_URL` only needs to be set if connecting a compatible service.
+The App Router, in-repository styles and locally bundled Inter support Vercel's standard Next.js deployment. Import the repository into Vercel with its Next.js preset and default install/build settings. The optional `NEXT_PUBLIC_API_BASE_URL` only needs to be set if connecting a compatible service. When configured, the public entry button reads **Sign in**.
 
 ## Demonstration
 
-1. Sign in as Student and report an unpaid NSFAS allowance affecting accommodation. Review suggested topics, check the matching community concern, and join it or submit a new fictional report.
+1. Sign in as Student and report an unpaid NSFAS allowance affecting accommodation. Type a description or dictate it in a supported browser. Review the transcript and suggested topics, check the matching community concern, and join it or submit a new fictional report.
 2. Switch to University Management, open the grievance queue, assign a responsible team and deadline, record a commitment, and propose a resolution with formal next steps.
 3. Switch back to Student, open the concern and confirm the outcome or ask for further help.
 4. As Sasria, review aggregate service-response delays, compare the 2016 reported-loss snapshot, or run an illustrative financial scenario.

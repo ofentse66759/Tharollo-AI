@@ -1,3 +1,4 @@
+import { campusDirectory } from './campuses';
 import type { FinancialLoss, HistoricalCase, Role, University } from '@/types';
 export const roleLabels: Record<Role,string> = {student:'Student',src:'SRC representative',management:'University management',sasria:'Sasria collaborator',stakeholder:'External stakeholder',admin:'System administrator'};
 export const nav: Record<Role,Array<[string,string]>> = {
@@ -12,13 +13,21 @@ export const categories = ['NSFAS and funding','Student debt and financial exclu
 export const confidentialCategories = ['Gender-based violence','Discrimination','Campus safety','Mental health support'];
 export function requiresConfidential(selected:string[]){return selected.some(c=>confidentialCategories.includes(c))||selected[0]==='Student welfare';}
 export const organisations=['NSFAS','DHET','Accommodation provider','University Ombud','Student support services','Other authorised organisation'];
-export const universityRows: [string,string,string,string][]=[
+export const universityRows=[
  ['cput','Cape Peninsula University of Technology','Western Cape','District Six'],['cut','Central University of Technology','Free State','Bloemfontein'],['dut','Durban University of Technology','KwaZulu-Natal','Steve Biko'],['mut','Mangosuthu University of Technology','KwaZulu-Natal','Umlazi'],['nmu','Nelson Mandela University','Eastern Cape','South Campus'],
  ['nwu','North-West University','North West','Mahikeng'],['rhodes','Rhodes University','Eastern Cape','Makhanda'],['smu','Sefako Makgatho Health Sciences University','Gauteng','Ga-Rankuwa'],['spu','Sol Plaatje University','Northern Cape','Central Campus'],['sun','Stellenbosch University','Western Cape','Stellenbosch'],['tut','Tshwane University of Technology','Gauteng','Pretoria'],['uct','University of Cape Town','Western Cape','Upper Campus'],
  ['ufh','University of Fort Hare','Eastern Cape','Alice'],['ufs','University of the Free State','Free State','Bloemfontein'],['uj','University of Johannesburg','Gauteng','Auckland Park'],['ukzn','University of KwaZulu-Natal','KwaZulu-Natal','Howard College'],['ul','University of Limpopo','Limpopo','Turfloop'],['ump','University of Mpumalanga','Mpumalanga','Mbombela'],['up','University of Pretoria','Gauteng','Hatfield'],['unisa','University of South Africa','Gauteng','Muckleneuk'],
  ['uwc','University of the Western Cape','Western Cape','Bellville'],['univen','University of Venda','Limpopo','Thohoyandou'],['wits','University of the Witwatersrand','Gauteng','Braamfontein'],['unizulu','University of Zululand','KwaZulu-Natal','KwaDlangezwa'],['vut','Vaal University of Technology','Gauteng','Vanderbijlpark'],['wsu','Walter Sisulu University','Eastern Cape','Mthatha'],
-];
-export const universities: University[]=universityRows.map(([id,name,province,campus])=>({id,name,province,campus}));
+] as const;
+export const universities:University[]=universityRows.map(([id,name,province,campus])=>{
+  const entry=campusDirectory[id];
+  return {id,name,province,campus,campuses:entry.campuses,campusSource:entry.source,campusNote:'note' in entry?entry.note:undefined};
+});
+export function campusNames(universityId:string,existingNames:readonly string[]=[]){
+  const institutions=universityId?universities.filter(item=>item.id===universityId):universities;
+  return [...new Set([...institutions.flatMap(item=>item.campuses),...existingNames.filter(Boolean)])]
+    .sort((a,b)=>a.localeCompare(b,'en-ZA'));
+}
 export const universityName=(id:string)=>universities.find(u=>u.id===id)?.name??id;
 const source={title:'SAnews / DHET, 12 April 2016',url:'https://www.sanews.gov.za/node/30536',provenance:'Verified historical evidence' as const,limitations:'A reported nominal-cost snapshot for 14 institutions with quantified damage. Coverage is incomplete and does not measure present-day risk.'};
 const costs: [string,number][]=[['nwu',151000000],['ukzn',82000000],['uwc',46544446],['tut',5073747.73],['unizulu',4500000],['uct',3200000],['ufs',2800000],['ul',1786294.52],['wits',1410223],['cput',689850.14],['sun',352000],['wsu',351287.19],['uj',345000],['rhodes',250000]];

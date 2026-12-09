@@ -4,10 +4,11 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowRight, Bell, FilePlus2, LifeBuoy, LockKeyhole, MessageSquareText, Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Action, Badge, Button, Card, Empty, Field, Metrics, PageTitle } from '@/components/ui/core';
-import { categories, requiresConfidential, universities, universityName } from '@/data/reference';
+import { campusNames, categories, requiresConfidential, universities, universityName } from '@/data/reference';
 import { useApp } from '@/hooks/use-app';
 import { dateLabel } from '@/lib/utils';
 import { services } from '@/services';
+import { VoiceDictation } from './voice-dictation';
 import type { Classification, Grievance, ReportInput } from '@/types';
 export const Tone=({status}:{status:Grievance['status']})=><Badge tone={status==='Resolved'?'green':['Escalated','Reopened','Resolution Proposed','Awaiting Stakeholder Response'].includes(status)?'amber':'blue'}>{status}</Badge>;
 export function Timeline({item}:{item:Grievance}){
@@ -82,6 +83,11 @@ export function Report({assisted=false}:{assisted?:boolean}){
     <Card className="stack">
       <Badge tone="neutral">Simulated prototype, no real AI model connected</Badge>
       <div className="chat-message"><MessageSquareText size={16} className="inline mr-2"/>Hello! I’m Tharollo. How can I help you today?</div>
+      {protectedCase
+        ? <p className="muted">Type your description for confidential reporting.</p>
+        : <VoiceDictation disabled={busy} onTranscript={text=>{setResult(null);setInput(current=>({
+          ...current,description:[current.description.trim(),text].filter(Boolean).join(' ').slice(0,2000),
+        }));}}/>}
       <Field label="Describe what happened"><textarea value={input.description} onChange={e=>patch({description:e.target.value})} placeholder="For example, my NSFAS allowance hasn’t been paid and I can’t afford accommodation." maxLength={2000}/></Field>
       <div className="actions"><Button type="button" disabled={busy||input.description.trim().length<12} onClick={classify}>Suggest topics</Button>
       {!assisted&&<Button type="button" variant="outline" onClick={()=>{saveDraft(input);setNotice('Draft saved in this browser.');}}>Save draft</Button>}
@@ -96,8 +102,9 @@ export function Report({assisted=false}:{assisted?:boolean}){
       <div><h2>Review before submitting</h2>{result&&<p className="muted">Likely stakeholders: {result.stakeholders.join(', ')}</p>}</div>
       <div className="form-grid">
       <Field label="Short title"><input required maxLength={100} value={input.title} onChange={e=>patch({title:e.target.value})}/></Field>
-      <Field label="University"><select value={input.university} onChange={e=>patch({university:e.target.value,campus:universities.find(u=>u.id===e.target.value)?.campus??''})}>{universities.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></Field>
-      <Field label="Campus"><input required value={input.campus} onChange={e=>patch({campus:e.target.value})}/></Field>
+      <Field label="University"><select value={input.university} onChange={e=>patch({university:e.target.value,campus:''})}>{universities.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></Field>
+      <Field label="Campus"><select required value={input.campus} onChange={e=>patch({campus:e.target.value})}><option value="">Choose a campus</option>{campusNames(input.university,[input.campus, "Online or distance learning", "Other campus or study site"]).map(name=><option key={name}>{name}</option>)}</select></Field>
+      <p className="form-wide"><Link className="link" href="/universities" target="_blank" rel="noopener">Look up your university or campus (opens a new tab)</Link></p>
       {assisted&&<Field label="Reporting channel"><select value={input.channel} onChange={e=>patch({channel:e.target.value})}>{['Walk-in','Meeting','Phone call','Paper form','Community engagement'].map(value=><option key={value}>{value}</option>)}</select></Field>}</div>
       <fieldset><legend className="label">Confirm or correct suggested topics</legend><div className="check-grid">{categories.map(category=><label className="checked" key={category}><input type="checkbox" checked={input.categories.includes(category)} onChange={e=>patch({categories:e.target.checked?[...input.categories,category]:input.categories.filter(c=>c!==category)})}/>{category}</label>)}</div></fieldset>
       <Field label="Optional demo attachment (filename only)"><input type="file" accept=".pdf,.txt,.jpg,.png" onChange={e=>patch({attachment:e.target.files?.[0]?.name})}/></Field>
@@ -133,6 +140,6 @@ export function Notifications(){
 export function Support(){
   return <div className="stack"><PageTitle title="Support and student rights" description="Find a human support pathway, including confidential assistance."/>
     <div className="section-grid"><Card className="stack"><h2>Confidential assistance</h2><p>For safety, harassment, discrimination or wellbeing concerns, contact your campus specialist support team. Confidential demo reports are excluded from community listings and collaborator analytics.</p><Action href="/student/report?mode=confidential">Start confidential demo report</Action></Card>
-    <Card className="stack"><h2>Talk to someone</h2><p>Contact your university’s student support office, SRC, Financial Aid, or Ombud through its official directory. For an immediate threat or medical emergency, use local emergency services or campus security.</p><a className="link" href="https://www.usaf.ac.za/universities/">Find your university</a></Card></div>
+    <Card className="stack"><h2>Talk to someone</h2><p>Contact your university’s student support office, SRC, Financial Aid, or Ombud through its official directory. For an immediate threat or medical emergency, use local emergency services or campus security.</p><Link className="link" href="/universities">Find your university or campus</Link></Card></div>
     <Card><h2>Peaceful protest and student voice</h2><p>You can raise a concern, ask for human review and confirm whether the response helped. The demo never scores students or treats peaceful protest as a threat.</p></Card></div>;
 }

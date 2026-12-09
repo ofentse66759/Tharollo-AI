@@ -7,14 +7,20 @@ import { useApp } from '@/hooks/use-app';
 import { Button, Card, Field } from '@/components/ui/core';
 import type { Role } from '@/types';
 const roles=Object.keys(roleLabels) as Role[];
+const originalWorkspace={student:'student',src:'src',management:'management',sasria:'collaborators',stakeholder:'',admin:''};
 const icons={student:BookOpen,src:Users,management:Building2,sasria:Handshake,stakeholder:Network,admin:ShieldCheck};
 export function Login({requested,destination}:{requested?:string;destination?:string}){
-  const {signIn,user}=useApp(); const router=useRouter();
+  const {signIn}=useApp(); const router=useRouter();
   const [role,setRole]=useState<Role>(roles.includes(requested as Role)?requested as Role:'student');
   const [org,setOrg]=useState(organisations[0]);
   const [busy,setBusy]=useState(false);const [error,setError]=useState('');
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setError('');
+    const htmlWorkspace=originalWorkspace[role];
+    if(htmlWorkspace&&!destination){
+      window.location.assign('/legacy-demo/'+htmlWorkspace);
+      return;
+    }
     try{await signIn(role,role==='stakeholder'?org:undefined);router.replace(destination?.startsWith('/'+role+'/')&&!destination.includes('\\')?destination:'/'+role+'/dashboard');}
     catch(e){setError((e as Error).message);setBusy(false);}
   }
@@ -25,7 +31,7 @@ export function Login({requested,destination}:{requested?:string;destination?:st
     </div></fieldset>
     {role==='stakeholder'&&<Field label="Organisation"><select value={org} onChange={e=>setOrg(e.target.value)}>{organisations.map(name=><option key={name}>{name}</option>)}</select></Field>}
     <div className="notice">Prototype: frontend role restrictions are not production-grade security.</div>
-    {user&&<p className="muted">Current role: {roleLabels[user.role]}</p>}
+    <p className="muted" aria-live="polite">Current role: {roleLabels[role]}</p>
     {error&&<p role="alert" className="error">{error}</p>}
     <Button type="submit" disabled={busy}>Continue to workspace <ArrowRight size={17} aria-hidden="true"/></Button>
     </Card></form>

@@ -3,7 +3,7 @@ export type Provenance = 'Synthetic demo data' | 'Verified historical evidence' 
 export type Status = 'Submitted' | 'Acknowledged' | 'Under Review' | 'Assigned' | 'Awaiting Stakeholder Response' | 'Intervention Proposed' | 'Action in Progress' | 'Resolution Proposed' | 'Resolved' | 'Escalated' | 'Reopened';
 export type Priority = 'Routine' | 'Priority review' | 'Urgent support';
 export interface User { id: string; name: string; role: Role; organisation?: string }
-export interface University { id: string; name: string; province: string; campus: string }
+export interface University { id: string; name: string; province: string; campus: string; campuses: readonly string[]; campusSource: string; campusNote?: string }
 export interface CaseAssignment { owner: string; department: string; due: string }
 export interface Commitment { id: string; description: string; owner: string; due: string; state: 'Promised' | 'Implemented' | 'Verified'; evidence?: string }
 export interface Intervention { id: string; text: string; rationale: string; verdict: 'Accepted' | 'Modified' | 'Rejected' }

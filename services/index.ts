@@ -1,3 +1,4 @@
+import { apiBaseUrl as base } from '@/lib/runtime';
 import type { Classification, HistoricalCase, ReportInput, Role, User } from '@/types';
 import { categories, confidentialCategories, evidence } from '@/data/reference';
 type Match = { item: HistoricalCase; score: number };
@@ -26,7 +27,6 @@ const mock: TharolloService={
   async findEvidence(selected){return evidence.map(item=>({item,score:Math.round(100*item.categories.filter(category=>selected.includes(category)).length/Math.max(item.categories.length,selected.length,1))})).filter(match=>match.score>0).sort((a,b)=>b.score-a.score);},
   async createReference(){return 'TH-'+crypto.randomUUID().slice(0,8).toUpperCase();},
 };
-const base=process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/,'');
 async function request<T>(path:string,body:object):Promise<T>{
   const response=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!response.ok)throw Error('The connected service could not complete this request.');

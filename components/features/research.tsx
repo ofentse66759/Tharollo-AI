@@ -16,7 +16,7 @@ const definitions:Record<Section,string>={
   'Source Evidence':'Links, provenance, and limitations for the curated research examples.',
 };
 const initial:Record<Section,string[][]>={
-  Universities:[['ID','University','Province','Demo campus','Verification status'],...universities.map(u=>[u.id,u.name,u.province,u.campus,'Synthetic demo data'])],
+  Universities:[['ID','University','University region','Campus or teaching site','Source URL','Verification status'],...universities.flatMap(u=>u.campuses.map(campus=>[u.id,u.name,u.province,campus,u.campusSource,'Verified institutional reference']))],
   'Protest Events':[['ID','Institution','Year','Summary','Source URL','Verification status'],...evidence.map(c=>[c.id,c.university,String(c.year),c.summary,c.source.url,c.source.provenance])],
   Grievances:[['ID','Institution','Topics','Source URL','Verification status'],...evidence.map(c=>[c.id,c.university,c.categories.join('; '),c.source.url,c.source.provenance])],
   'Property Damage':[['Institution','Year','Reported ZAR','Source URL','Verification status'],...losses.map(c=>[c.university,String(c.year),c.amount===null?'Unknown':String(c.amount),c.source.url,c.source.provenance])],

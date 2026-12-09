@@ -12,3 +12,16 @@ export function Donut({title,data}:{title:string;data:Point[]}){
     {data.map((point,index)=><Cell key={point.name} fill={['#2563eb','#4598ae','#b07b22','#576ca8','#147d60','#64748b'][index%6]}/>)}</Pie></PieChart></ResponsiveContainer></div>
     <ul className="chart-values">{data.map(point=><li key={point.name}>{point.name}: <b>{point.value}</b></li>)}</ul></>:<Empty>There is no data available for this view.</Empty>}</Card>;
 }
+
+export function RateDonut({title,count,total,description,color}:{title:string;count:number;total:number;description:string;color:string}){
+  const rate=total?Math.round(count/total*100):0;
+  return <Card className="stack"><h2>{title}</h2>
+    <svg viewBox="0 0 100 100" width="130" height="130" aria-hidden="true">
+      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" strokeWidth="9"/>
+      {rate>0&&<circle cx="50" cy="50" r="40" fill="none" stroke={color} strokeWidth="9"
+        pathLength="100" strokeDasharray={rate+' 100'} strokeLinecap="round" transform="rotate(-90 50 50)"/>}
+      <text x="50" y="51" textAnchor="middle" dominantBaseline="middle" fill="currentColor" fontSize="21" fontWeight="750">{total?rate+'%':'—'}</text>
+    </svg>
+    <p>{total?rate+'% · ':''}{count} of {total} {description}</p>
+  </Card>;
+}
