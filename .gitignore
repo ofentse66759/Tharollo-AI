@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+node_modules/
+backend/data/live/*.json
+backend/data/processed/
+backend/data/provided/
+backend/data/validated/
+FROM_NOISE_TO_NARRATIVE/data/processed/
+FROM_NOISE_TO_NARRATIVE/data/validated/
+**/data/raw/
+**/.ipynb_checkpoints/
+**/__pycache__/
+*.py[cod]
+backend/data/source_bundle/
+backend/models/
+backend/logs/
+backend.zip
+The AI Whisperes.docx
+frontend/app.js
+frontend/gemini-platform.html
+frontend/index.before-nav-cleanup.html
+frontend/index.previous.html
+*.log

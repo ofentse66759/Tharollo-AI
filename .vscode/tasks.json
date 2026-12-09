@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tharollo AI: run development server",
+      "type": "shell",
+      "command": "npm run dev",
+      "group": { "kind": "build", "isDefault": true },
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "tharollo-server",
+        "pattern": { "regexp": ".*", "message": 0 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Tharollo AI demo ready at http://localhost:4176",
+          "endsPattern": "(?!)"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": false, "clear": false }
+    }
+  ]
+}
