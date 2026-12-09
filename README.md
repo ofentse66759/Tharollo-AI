@@ -39,4 +39,4 @@ The SRC role can create assisted reports with consent, prepare a reviewed memora
 - `components/layout/app-provider.tsx` owns the fictional case state and role in browser storage. Route layouts demonstrate role-based navigation. They do not provide production-grade security. Use synthetic information only. Attachments are represented by filenames.
 - The optional service adapter supports `POST /demo/session`, `/classify`, `/evidence/match` and `/grievances`. Deployment with real data requires server-side identity, permission checks, a private data store and secure uploads. The UI prototype does not implement those services.
 - Historical cases identify their sources, verification and limitations. The 2016 reported-loss snapshot comes from [SAnews/DHET](https://www.sanews.gov.za/node/30536). SASRIA supplementary records stay offline for model work and testing.
-- The earlier HTML demo is retained under `frontend/` and can be run separately with `npm run dev:legacy` on port 4177. Storage is separate from the Next.js prototype.
+- The earlier HTML source is archived under `frontend/`.

@@ -133,9 +133,9 @@ export function StudentDetail({id}:{id:string}){
 }
 export function Notifications(){
   const {notifications,markRead,user}=useApp();
-  return <div className="stack"><PageTitle title="Notifications" description="Acknowledgements, formal responses and progress on your concerns."><Button variant="outline" onClick={()=>markRead()}>Mark all as read</Button></PageTitle>
+  return <div className="stack"><PageTitle title="Notifications" description="Acknowledgements, formal responses and progress on your concerns.">{notifications.some(note=>!note.readBy.includes(user?.id??''))&&<Button variant="outline" onClick={()=>markRead()}>Mark all as read</Button>}</PageTitle>
     {notifications.length?notifications.map(note=><Card className="stack" key={note.id}><div className="row"><h2>{note.title}</h2>{note.readBy.includes(user?.id??'')?<Badge tone="neutral">Read</Badge>:<Button variant="quiet" onClick={()=>markRead(note.id)}>Mark as read</Button>}</div><p>{note.text}</p>{note.caseId&&<Link href={'/student/concerns/'+note.caseId} className="link">Open concern</Link>}</Card>):<Empty>No notifications yet.</Empty>}
-    <p className="muted">Email, SMS, USSD and WhatsApp are planned integration points.</p></div>;
+    </div>;
 }
 export function Support(){
   return <div className="stack"><PageTitle title="Support and student rights" description="Find a human support pathway, including confidential assistance."/>

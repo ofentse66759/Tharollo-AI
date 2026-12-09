@@ -7,7 +7,6 @@ import { useApp } from '@/hooks/use-app';
 import { Button, Card, Field } from '@/components/ui/core';
 import type { Role } from '@/types';
 const roles=Object.keys(roleLabels) as Role[];
-const originalWorkspace={student:'student',src:'src',management:'management',sasria:'collaborators',stakeholder:'',admin:''};
 const icons={student:BookOpen,src:Users,management:Building2,sasria:Handshake,stakeholder:Network,admin:ShieldCheck};
 export function Login({requested,destination}:{requested?:string;destination?:string}){
   const {signIn}=useApp(); const router=useRouter();
@@ -16,11 +15,6 @@ export function Login({requested,destination}:{requested?:string;destination?:st
   const [busy,setBusy]=useState(false);const [error,setError]=useState('');
   async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setError('');
-    const htmlWorkspace=originalWorkspace[role];
-    if(htmlWorkspace&&!destination){
-      window.location.assign('/legacy-demo/'+htmlWorkspace);
-      return;
-    }
     try{await signIn(role,role==='stakeholder'?org:undefined);router.replace(destination?.startsWith('/'+role+'/')&&!destination.includes('\\')?destination:'/'+role+'/dashboard');}
     catch(e){setError((e as Error).message);setBusy(false);}
   }
