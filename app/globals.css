@@ -18,8 +18,8 @@
   /* Navy chrome: sidebar and footer */
   --chrome:#0f2747; --chrome-ink:#edf4ff; --chrome-muted:#c4d5ef; --chrome-hover:#284665; --chrome-line:#405a79;
   --chrome-active:#f1ecfb; --chrome-active-ink:#3f2c7a; --chrome-count:#6b4fbb; --chrome-count-ink:#ffffff;
-  --chat-me:#183f79; --chat-me-ink:#ffffff;
-  --chart-grid:#e0e8f2; --chart-1:#9373d9; --chart-2:#4598ae; --chart-3:#2563eb; --chart-4:#b83f78; --chart-5:#147d60; --chart-6:#64748b;
+  --chat-me:#a75bf2; --chat-me-ink:#1d0a33;
+  --chart-grid:#e0e8f2; --chart-1:#a75bf2; --chart-2:#4598ae; --chart-3:#b7791f; --chart-4:#b83f78; --chart-5:#147d60; --chart-6:#64748b;
 }
 [data-theme=dark] {
   color-scheme: dark;
@@ -33,8 +33,8 @@
   --shadow:0 2px 5px rgb(0 0 0 / .25); --shadow-lg:0 12px 35px rgb(0 0 0 / .35);
   --chrome:#070d18; --chrome-ink:#e3ecfa; --chrome-muted:#9fb3d1; --chrome-hover:#18263d; --chrome-line:#22324a;
   --chrome-active:#2a2145; --chrome-active-ink:#d9ccf7; --chrome-count:#6b4fbb; --chrome-count-ink:#ffffff;
-  --chat-me:#2c5bb8; --chat-me-ink:#ffffff;
-  --chart-grid:#24344d; --chart-1:#9373d9; --chart-2:#5fb8cc; --chart-3:#6b9bff; --chart-4:#e87aae; --chart-5:#4fc79a; --chart-6:#94a3b8;
+  --chat-me:#a75bf2; --chat-me-ink:#1d0a33;
+  --chart-grid:#24344d; --chart-1:#a75bf2; --chart-2:#5fb8cc; --chart-3:#e0a640; --chart-4:#e87aae; --chart-5:#4fc79a; --chart-6:#94a3b8;
 }
 
 /* ---------- Base ---------- */
@@ -293,9 +293,9 @@ button:disabled{opacity:.6;cursor:wait}
 .hero-title .hero-word:nth-of-type(3){animation-delay:.9s,3.1s}
 @keyframes hero-word-in{
   0%{opacity:0;transform:translateY(.3em);filter:blur(14px);clip-path:inset(0 100% 0 0)}
-  55%{opacity:1;filter:blur(0) drop-shadow(-3px 0 0 rgba(56,189,248,.75)) drop-shadow(3px 0 0 rgba(147,115,217,.75));clip-path:inset(0 0 0 0)}
+  55%{opacity:1;filter:blur(0) drop-shadow(-3px 0 0 rgba(167,91,242,.75)) drop-shadow(3px 0 0 rgba(147,115,217,.75));clip-path:inset(0 0 0 0)}
   70%{transform:translateY(0) translateX(2px)}
-  80%{transform:translateX(-1px);filter:drop-shadow(-1px 0 0 rgba(56,189,248,.5)) drop-shadow(1px 0 0 rgba(147,115,217,.5))}
+  80%{transform:translateX(-1px);filter:drop-shadow(-1px 0 0 rgba(167,91,242,.5)) drop-shadow(1px 0 0 rgba(147,115,217,.5))}
   100%{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
 @keyframes hero-word-shine{0%{background-position:100% 0}30%,100%{background-position:0 0}}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero-title .hero-word{color:var(--heading);background:none}}
