@@ -58,7 +58,7 @@ function toClassification(raw:unknown):Classification{
   const pathway=typeof data.pathway==='string'?data.pathway:'';
   const question=typeof data.question==='string'?data.question:'';
   if(!known.length||!pathway||!question)throw Error('The connected service returned an unexpected classification.');
-  return {categories:known,stakeholders:strings(data.stakeholders),pathway,question};
+  return {categories:known,stakeholders:strings(data.stakeholders),pathway,question,suggested_categories:strings(data.suggested_categories).filter(category=>categories.includes(category)),review_required:data.review_required===true,confidential_support:data.confidential_support===true,method:text(data.method).slice(0,120)||undefined,model_note:text(data.model_note).slice(0,400)||undefined};
 }
 const num=(value:unknown):number|null=>typeof value==='number'&&Number.isFinite(value)?value:null;
 const text=(value:unknown):string=>typeof value==='string'?value:'';

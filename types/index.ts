@@ -26,7 +26,17 @@ export interface Meeting { id: string; title: string; date: string; agenda: stri
 export interface Preferences { sla: number; notifications: boolean; largeText: boolean }
 export interface DemoState { cases: Grievance[]; notifications: Notification[]; meetings: Meeting[]; nudges: string[]; preferences: Preferences }
 export interface ReportInput { title: string; description: string; university: string; campus: string; categories: string[]; confidential: boolean; collective: boolean; consent: boolean; channel: string; attachment?: string }
-export interface Classification { categories: string[]; stakeholders: string[]; pathway: string; question: string }
+export interface Classification {
+  categories: string[];
+  stakeholders: string[];
+  pathway: string;
+  question: string;
+  suggested_categories?: string[];
+  review_required?: boolean;
+  confidential_support?: boolean;
+  method?: string;
+  model_note?: string;
+}
 export interface ModelScores { accuracy: number; macro_precision: number; macro_recall: number; macro_f1: number; training_f1: number; f1_gap: number }
 export interface ModelEvaluationReport { selected_model: string; encoder: string; method: string; comparison: Array<ModelScores & { model: string }>; folds: Array<ModelScores & { fold: number }>; limitations: string }
 export interface AssistantTurn { speaker: 'user' | 'assistant'; text: string }

@@ -83,7 +83,7 @@ export function Report({assisted=false}:{assisted?:boolean}){
   return <div className="stack chat">
     <PageTitle title={assisted?'Assisted reporting':'Report a concern'} description={assisted?'Record a fictional concern with the student’s consent.':'Describe the concern in your own words and review the suggested topics.'}/>
     <Card className="stack">
-      <Badge tone="neutral">{hasBackendConnection?'Suggestions from the Tharollo AI model (advisory), with a built-in fallback':'Simulated prototype, no real AI model connected'}</Badge>
+      <Badge tone="neutral">{hasBackendConnection?'Experimental model suggestions · human review required · built-in fallback':'Browser demo classifier · no model API connected'}</Badge>
       <div className="chat-message"><MessageSquareText size={16} className="inline mr-2"/>Hello! I’m Tharollo. How can I help you today?</div>
       {protectedCase
         ? <p className="muted">Type your description for confidential reporting.</p>
@@ -97,7 +97,7 @@ export function Report({assisted=false}:{assisted?:boolean}){
       {guidance&&<div className="notice">You can contact your university’s student support office, Financial Aid, or SRC directly. <Link className="link" href="/#help">See support options</Link>.</div>}
       {!assisted&&<details><summary>Simulated WhatsApp reporting channel (planned)</summary><p className="muted">Preview how a WhatsApp-style report will work. No message leaves this device.</p><Button type="button" variant="outline" onClick={()=>{patch({channel:'Simulated WhatsApp'});setNotice('Simulated WhatsApp selected. Enter a fictional message above.');}}>Use simulated WhatsApp</Button></details>}
       {notice&&<p role="status" className="notice">{notice}</p>}
-      {result&&<><div className="chat-message student">{classificationText}</div><div className="chat-message"><p>{result.pathway}</p><p>{result.question}</p></div></>}
+      {result&&<><div className="chat-message student">{classificationText}</div><div className="chat-message"><p>{result.pathway}</p><p>{result.question}</p>{result.model_note&&<p className="muted">{result.model_note}</p>}</div></>}
     </Card>
     {similar.length>0&&<section className="stack"><h2>Is this like yours?</h2>{similar.map(item=><CommunityCard key={item.id} item={item}/>)}</section>}
     {(result||assisted)&&<form onSubmit={submit}><Card className="stack">
