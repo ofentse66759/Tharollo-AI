@@ -4,6 +4,8 @@ Listen. Connect. Resolve.
 
 Tharollo AI is a Next.js 15 prototype by The AI Whisperers (SMU) for the DIRISA Student Datathon Challenge 2026. It connects student reporting, SRC and university response, authorised external collaboration and Sasria aggregate insights. The research workspace is separate from the student experience.
 
+> **New to the project?** Start with [TEAM-GUIDE.md](TEAM-GUIDE.md): setup for both repositories, access codes, the demo script, deployment and troubleshooting.
+
 ## Run locally
 
 Use Node.js 20 or newer.
