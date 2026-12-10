@@ -2,6 +2,9 @@
 
 ## [Unreleased] - 2026-12-09
 
+### Changed
+- Brand colour changed from orange to muted medium purple (`#9373D9`) in both themes: accent, focus ring, soft backgrounds, sidebar highlight, chart series 1 and the tagline animation. Buttons and accent text use deeper shades of the same purple (`#6B4FBB`, `#4C3591`), so text keeps at least 4.5:1 contrast. Chart series 4 changed from indigo to pink, so it can't be mistaken for the new purple. Status colours (amber warnings, green, red) are unchanged.
+
 ### Added
 - **Shared cases across devices** when `NEXT_PUBLIC_API_BASE_URL` is set. `components/layout/remote-store.ts` and `services/cases.ts` load the role-scoped workspace from the API, send every change there, and refresh every 15 s and on focus, so a report made on one device reaches management on another and replies come back. The `Store` interface is unchanged, so no screen needed rewriting. The original browser-only demo (`useLocalStore`) remains for builds without an API. The login screen asks staff roles for their access code; students need none, and their identity survives switching roles. A dismissible banner reports connection, session and permission problems. Consent and workspace notices now describe server storage in shared mode. Verified with two separate browser storages: a student's report on one appeared in management's queue on the other, and management's public reply appeared on the student's page without a reload.
 - Animated home-page tagline ("Listen. Connect. Resolve."), CSS only, no new dependency. The words scan in with a blur and a brief chromatic glitch, a light sweep repeats every 7 s, and a signal line under the heading draws its three nodes in turn before a glowing pulse travels Listen → Connect → Resolve. Uses theme tokens (light and dark), stays a plain `<h1>` for screen readers (the SVG is `aria-hidden`), and shows the final state without animation under `prefers-reduced-motion`.

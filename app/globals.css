@@ -7,34 +7,34 @@
 /* ---------- Tokens ---------- */
 :root, [data-theme=light] {
   color-scheme: light;
-  --paper:#f8fafc; --panel:#ffffff; --panel-2:#f5f7fa; --hero:#fff6ee;
+  --paper:#f8fafc; --panel:#ffffff; --panel-2:#f5f7fa; --hero:#f7f3fd;
   --heading:#0f2747; --ink:#142944; --muted:#4d6078;
   --border:#d9e3ee; --border-strong:#b7c9dc;
-  --accent:#ea580c; --accent-ink:#9a3412; --soft:#fff1e6; --accent-line:#f59e5b; --focus:#ea580c;
-  --primary:#c2410c; --primary-hover:#9a3412; --on-primary:#ffffff;
+  --accent:#9373d9; --accent-ink:#4c3591; --soft:#f1ecfb; --accent-line:#b9a5ea; --focus:#9373d9;
+  --primary:#6b4fbb; --primary-hover:#553c9e; --on-primary:#ffffff;
   --success:#086549; --success-bg:#def5ea; --warn:#744a07; --warn-bg:#fff1d2; --danger:#aa2724; --danger-bg:#ffe9e7;
   --neutral:#40536b; --neutral-bg:#edf2f7; --progress:#be811f;
   --shadow:0 2px 5px rgb(22 35 59 / .04); --shadow-lg:0 12px 35px rgb(23 50 85 / .08);
   /* Navy chrome: sidebar and footer */
   --chrome:#0f2747; --chrome-ink:#edf4ff; --chrome-muted:#c4d5ef; --chrome-hover:#284665; --chrome-line:#405a79;
-  --chrome-active:#fff1e6; --chrome-active-ink:#7c2d12; --chrome-count:#c2410c; --chrome-count-ink:#ffffff;
+  --chrome-active:#f1ecfb; --chrome-active-ink:#3f2c7a; --chrome-count:#6b4fbb; --chrome-count-ink:#ffffff;
   --chat-me:#183f79; --chat-me-ink:#ffffff;
-  --chart-grid:#e0e8f2; --chart-1:#ea580c; --chart-2:#4598ae; --chart-3:#2563eb; --chart-4:#576ca8; --chart-5:#147d60; --chart-6:#64748b;
+  --chart-grid:#e0e8f2; --chart-1:#9373d9; --chart-2:#4598ae; --chart-3:#2563eb; --chart-4:#b83f78; --chart-5:#147d60; --chart-6:#64748b;
 }
 [data-theme=dark] {
   color-scheme: dark;
   --paper:#0b1220; --panel:#111a2b; --panel-2:#16233a; --hero:#0f1a2e;
   --heading:#e8efff; --ink:#d6e0ee; --muted:#9fb0c7;
   --border:#24344d; --border-strong:#3a4d6b;
-  --accent:#fb923c; --accent-ink:#fdba74; --soft:#2f1d12; --accent-line:#c2410c; --focus:#fb923c;
-  --primary:#c2410c; --primary-hover:#a8380a; --on-primary:#ffffff;
+  --accent:#9373d9; --accent-ink:#c4b2f0; --soft:#221a38; --accent-line:#6b4fbb; --focus:#9373d9;
+  --primary:#6b4fbb; --primary-hover:#7a5ecb; --on-primary:#ffffff;
   --success:#6fdcb0; --success-bg:#0f3326; --warn:#f3c56f; --warn-bg:#3a2a0c; --danger:#ff9a91; --danger-bg:#431815;
   --neutral:#b8c5d8; --neutral-bg:#1f2b3e; --progress:#e0a640;
   --shadow:0 2px 5px rgb(0 0 0 / .25); --shadow-lg:0 12px 35px rgb(0 0 0 / .35);
   --chrome:#070d18; --chrome-ink:#e3ecfa; --chrome-muted:#9fb3d1; --chrome-hover:#18263d; --chrome-line:#22324a;
-  --chrome-active:#3a2112; --chrome-active-ink:#fed7aa; --chrome-count:#c2410c; --chrome-count-ink:#ffffff;
+  --chrome-active:#2a2145; --chrome-active-ink:#d9ccf7; --chrome-count:#6b4fbb; --chrome-count-ink:#ffffff;
   --chat-me:#2c5bb8; --chat-me-ink:#ffffff;
-  --chart-grid:#24344d; --chart-1:#fb923c; --chart-2:#5fb8cc; --chart-3:#6b9bff; --chart-4:#8f9fe0; --chart-5:#4fc79a; --chart-6:#94a3b8;
+  --chart-grid:#24344d; --chart-1:#9373d9; --chart-2:#5fb8cc; --chart-3:#6b9bff; --chart-4:#e87aae; --chart-5:#4fc79a; --chart-6:#94a3b8;
 }
 
 /* ---------- Base ---------- */
@@ -293,9 +293,9 @@ button:disabled{opacity:.6;cursor:wait}
 .hero-title .hero-word:nth-of-type(3){animation-delay:.9s,3.1s}
 @keyframes hero-word-in{
   0%{opacity:0;transform:translateY(.3em);filter:blur(14px);clip-path:inset(0 100% 0 0)}
-  55%{opacity:1;filter:blur(0) drop-shadow(-3px 0 0 rgba(56,189,248,.75)) drop-shadow(3px 0 0 rgba(234,88,12,.75));clip-path:inset(0 0 0 0)}
+  55%{opacity:1;filter:blur(0) drop-shadow(-3px 0 0 rgba(56,189,248,.75)) drop-shadow(3px 0 0 rgba(147,115,217,.75));clip-path:inset(0 0 0 0)}
   70%{transform:translateY(0) translateX(2px)}
-  80%{transform:translateX(-1px);filter:drop-shadow(-1px 0 0 rgba(56,189,248,.5)) drop-shadow(1px 0 0 rgba(234,88,12,.5))}
+  80%{transform:translateX(-1px);filter:drop-shadow(-1px 0 0 rgba(56,189,248,.5)) drop-shadow(1px 0 0 rgba(147,115,217,.5))}
   100%{opacity:1;transform:none;filter:none;clip-path:inset(0 0 0 0)}}
 @keyframes hero-word-shine{0%{background-position:100% 0}30%,100%{background-position:0 0}}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero-title .hero-word{color:var(--heading);background:none}}
