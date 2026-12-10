@@ -51,6 +51,8 @@ All data in the prototype must be **fictional**. Never type real student informa
 
 ## 3. Run it on your computer
 
+> The full step-by-step version, including macOS/Linux commands and a troubleshooting table, is in [LOCAL-SETUP.md](LOCAL-SETUP.md). Below is the short version.
+
 ### 3.1 Install once
 
 - **Git**
