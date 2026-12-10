@@ -1,15 +1,31 @@
-/* File: components/layout/app-provider.tsx | Manages shared demo state and role-scoped views. */
+/* File: components/layout/app-provider.tsx | Manages app state and role-scoped views.
+ * With NEXT_PUBLIC_API_BASE_URL set, cases are shared through the API (remote-store.ts), which enforces who sees
+ * what. Without it, a self-contained demo keeps everything in this browser (useLocalStore below). */
 'use client';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { seedDemo } from '@/data/demo';
-import { requiresConfidential, roleLabels } from '@/data/reference';
+import { organisations, requiresConfidential, roleLabels } from '@/data/reference';
 import { services } from '@/services';
 import { deadlineNotices } from '@/lib/notifications';
+import { hasBackendConnection } from '@/lib/runtime';
+import { useRemoteStore } from './remote-store';
 import type { CaseAssignment, Commitment, DemoState, Grievance, Intervention, Meeting, Preferences, Priority, ReportInput, Role, Status, User } from '@/types';
 const key='tharollo-next-demo-v1';
 type Stored={ state: DemoState; user: User|null; draft: Partial<ReportInput> };
-type Mutation=Partial<{ status:Status; text:string; public:boolean; assignment:CaseAssignment; commitment:Commitment; referral:{organisation:string;responsibility:string}; intervention:Intervention; priority:{value:Priority;reason:string}; acknowledgeReferral:boolean }>;
+export type Mutation=Partial<{ status:Status; text:string; public:boolean; assignment:CaseAssignment; commitment:Commitment; referral:{organisation:string;responsibility:string}; intervention:Intervention; priority:{value:Priority;reason:string}; acknowledgeReferral:boolean }>;
 const id=()=>crypto.randomUUID();
+const limits={title:100,description:2000,note:500,text:2000};
+const clip=(value:string|undefined,max:number)=>(value??'').trim().slice(0,max);
+const isRole=(value:unknown):value is Role=>typeof value==='string'&&Object.prototype.hasOwnProperty.call(roleLabels,value);
+/** localStorage is user-editable: only restore data with the expected shape, otherwise start from the seed. */
+function isStored(value:unknown):value is Stored{
+  if(!value||typeof value!=='object')return false;
+  const {state,user,draft}=value as Partial<Stored>;
+  if(!state||typeof state!=='object'||!Array.isArray(state.cases)||!Array.isArray(state.notifications)||!Array.isArray(state.meetings)||!Array.isArray(state.nudges)||!state.preferences||typeof state.preferences!=='object')return false;
+  if(!state.cases.every(item=>item&&typeof item==='object'&&typeof item.id==='string'&&Array.isArray(item.updates)&&Array.isArray(item.participants)&&Array.isArray(item.categories)&&Array.isArray(item.referrals)&&Array.isArray(item.commitments)))return false;
+  if(user!==null&&(typeof user!=='object'||typeof user.id!=='string'||!isRole(user.role)))return false;
+  return draft===undefined||(typeof draft==='object'&&draft!==null);
+}
 function permitted(item:Grievance,user:User|null) {
   if(!user)return false;
   switch(user.role){
@@ -28,23 +44,28 @@ function redact(item:Grievance,user:User|null):Grievance {
   const publicItem=communityView(item,user);
   return {...publicItem,reporter:item.reporter===user?.id?item.reporter:'',privateNotes:user&&item.privateNotes[user.id]?{[user.id]:item.privateNotes[user.id]}:{},attachment:user?.id===item.reporter?item.attachment:undefined};
 }
-interface Store {
+export interface Store {
   ready:boolean; user:User|null; cases:Grievance[]; community:Grievance[]; aggregate:Grievance[];
   confirmedMonthly:number; meetings:Meeting[]; nudges:string[]; preferences:Preferences; notifications:DemoState['notifications'];
-  draft:Partial<ReportInput>; saveDraft:(value:Partial<ReportInput>)=>void; signIn:(role:Role,org?:string)=>Promise<void>; signOut:()=>void;
+  /** True when cases are shared through the API rather than kept in this browser. */
+  shared:boolean; syncError:string; clearSyncError:()=>void;
+  draft:Partial<ReportInput>; saveDraft:(value:Partial<ReportInput>)=>void; signIn:(role:Role,org?:string,code?:string)=>Promise<void>; signOut:()=>void;
   report:(input:ReportInput)=>Promise<string>; join:(caseId:string,note?:string)=>void; withdraw:(caseId:string)=>void;
   update:(caseId:string,changes:Mutation)=>void; markRead:(notificationId?:string)=>void; meeting:(value:Omit<Meeting,'id'>)=>void;
   noteMeeting:(meetingId:string,notes:string)=>void; nudge:(label:string)=>void; settings:(value:Partial<Preferences>)=>void;
 }
 const AppContext=createContext<Store|null>(null);
 const initial=():Stored=>({state:seedDemo(),user:null,draft:{}});
-export function AppProvider({children}:{children:ReactNode}){
+function useLocalStore():Store{
   const [stored,setStored]=useState<Stored>(initial);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     try{ const data=localStorage.getItem(key);
       if(data){
-        const restored=JSON.parse(data) as Stored;
+        const restored:unknown=JSON.parse(data);
+        if(!isStored(restored)){localStorage.removeItem(key);throw Error('Discarding unreadable saved data.');}
+        restored.draft??={};
+        if(restored.user)restored.user={...restored.user,name:restored.user.role==='student'?'Student':roleLabels[restored.user.role]};
         restored.state.cases=restored.state.cases.map(item=>item.id==='TH-1042'&&item.reporter==='demo-student'?{...item,reporter:'sample-student'}:item);
         setStored(restored);
       } }catch{}
@@ -63,13 +84,15 @@ export function AppProvider({children}:{children:ReactNode}){
   const scopedNotices=state.notifications.filter(n=>user && n.to===user.role && (!n.organisation||n.organisation===user.organisation) && (!n.caseId||cases.some(c=>c.id===n.caseId)));
   const pending=state.preferences.notifications?deadlineNotices(cases,user).filter(n=>!scopedNotices.some(saved=>saved.id===n.id)):[];
   const value:Store={
+    shared:false,syncError:'',clearSyncError:()=>{},
     ready,user,cases,community,aggregate,confirmedMonthly:state.cases.filter(c=>c.confirmedAt?.startsWith(new Date().toISOString().slice(0,7))).length,
     meetings:user&&['src','management','stakeholder'].includes(user.role)?state.meetings.filter(m=>user.role!=='stakeholder'||(m.role==='stakeholder'&&m.organisation===user.organisation)):[],nudges:state.nudges,preferences:state.preferences,draft:user?.role==='student'?draft:{},
     notifications:[...scopedNotices.filter(n=>!n.id.startsWith('deadline:')||deadlineNotices(cases,user).some(current=>current.id===n.id)),...pending],
     saveDraft:next=>{if(user?.role==='student')setStored(current=>({...current,draft:next}));},
-    async signIn(role,org){const selected=await services.signIn(role,org);setStored(current=>({...current,user:selected}));},
+    async signIn(role,org){if(!isRole(role)||(role==='stakeholder'&&!organisations.includes(org??'')))throw Error('Choose a valid role.');const selected=await services.signIn(role,org);setStored(current=>({...current,user:selected}));},
     signOut:()=>setStored(current=>({...current,user:null})),
-    async report(input){
+    async report(raw){
+      const input:ReportInput={...raw,title:clip(raw.title,limits.title),description:clip(raw.description,limits.description),attachment:raw.attachment?clip(raw.attachment,200):undefined};
       if(!user||!['student','src'].includes(user.role)||!input.consent||!input.categories.length)throw Error('Review the categories and consent before submitting.');
       if(input.description.trim().length<12||!input.title.trim()||!input.university)throw Error('Select a university and describe the concern.');
       const inferred=await services.classify(input.description);
@@ -82,7 +105,7 @@ export function AppProvider({children}:{children:ReactNode}){
     },
     join(caseId,note){
       if(user?.role!=='student')return;
-      mutate(next=>({...next,cases:next.cases.map(item=>item.id===caseId&&item.collective&&!item.confidential&&!item.participants.includes(user.id)&&item.reporter!==user.id?{...item,participants:[...item.participants,user.id],privateNotes:note?.trim()?{...item.privateNotes,[user.id]:note.trim()}:item.privateNotes}:item)}));
+      mutate(next=>({...next,cases:next.cases.map(item=>item.id===caseId&&item.collective&&!item.confidential&&!item.participants.includes(user.id)&&item.reporter!==user.id?{...item,participants:[...item.participants,user.id],privateNotes:clip(note,limits.note)?{...item.privateNotes,[user.id]:clip(note,limits.note)}:item.privateNotes}:item)}));
     },
     withdraw(caseId){
       if(user?.role!=='student')return;
@@ -105,7 +128,7 @@ export function AppProvider({children}:{children:ReactNode}){
         if(role==='src' && changes.status && changes.status!=='Escalated')return next;
         if(original.status==='Resolved' && changes.status && changes.status!=='Resolved')return next;
         const status=changes.status??original.status;
-        const text=changes.text?.trim()||(changes.commitment?'Commitment recorded: '+changes.commitment.description:changes.assignment?'Assigned to '+changes.assignment.owner+'.':changes.referral?'External assistance requested from '+changes.referral.organisation+'.':changes.acknowledgeReferral?'Referral acknowledged.':status);
+        const text=clip(changes.text,limits.text)||(changes.commitment?'Commitment recorded: '+changes.commitment.description:changes.assignment?'Assigned to '+changes.assignment.owner+'.':changes.referral?'External assistance requested from '+changes.referral.organisation+'.':changes.acknowledgeReferral?'Referral acknowledged.':status);
         const now=new Date().toISOString();
         const item:Grievance={...original,status,assignment:changes.assignment??original.assignment,priorityOverride:changes.priority??original.priorityOverride,
           acknowledgementAt:status==='Acknowledged'?(original.acknowledgementAt??now):original.acknowledgementAt,
@@ -133,6 +156,15 @@ export function AppProvider({children}:{children:ReactNode}){
     nudge:label=>{if(user?.role==='sasria')mutate(next=>({...next,nudges:[...new Set([...next.nudges,label])],notifications:[{id:id(),title:'Collaborator nudge',text:'Review the aggregate response delay: '+label,at:new Date().toISOString(),to:'management',readBy:[]},...next.notifications]}));},
     settings:value=>{if(user)mutate(next=>({...next,preferences:{...next.preferences,...value}}));},
   };
-  return <AppContext.Provider value={value}><div data-large-text={ready&&state.preferences.largeText||undefined}>{children}</div></AppContext.Provider>;
+  return value;
+}
+/** Chosen once at build time, so the same hook runs on every render. */
+const useStore:()=>Store=hasBackendConnection?useRemoteStore:useLocalStore;
+export function AppProvider({children}:{children:ReactNode}){
+  const value=useStore();
+  return <AppContext.Provider value={value}><div data-large-text={value.ready&&value.preferences.largeText||undefined}>
+    {children}
+    {value.syncError&&<div className="sync-error" role="alert"><span>{value.syncError}</span><button type="button" onClick={value.clearSyncError} aria-label="Dismiss message">×</button></div>}
+  </div></AppContext.Provider>;
 }
 export function useApp(){const value=useContext(AppContext);if(!value)throw Error('Missing AppProvider');return value;}

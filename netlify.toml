@@ -1,0 +1,9 @@
+# File: netlify.toml | Netlify build for the Next.js frontend (Netlify's Next.js runtime is applied automatically).
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Set NEXT_PUBLIC_API_BASE_URL in Netlify > Site configuration > Environment variables
+  # to the Render API URL (https://...). It is read at build time, so redeploy after changing it.

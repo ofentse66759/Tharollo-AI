@@ -7,6 +7,7 @@ import { useState, type FormEvent } from 'react';
 import { Action, Badge, Button, Card, Empty, Field, Metrics, PageTitle } from '@/components/ui/core';
 import { campusNames, categories, requiresConfidential, universities, universityName } from '@/data/reference';
 import { useApp } from '@/hooks/use-app';
+import { hasBackendConnection } from '@/lib/runtime';
 import { dateLabel } from '@/lib/utils';
 import { services } from '@/services';
 import { VoiceDictation } from './voice-dictation';
@@ -55,7 +56,7 @@ export function Community(){
   return <div className="stack"><PageTitle title="Community concerns" description="Join a similar concern without sharing your identity in the community listing."/><Card className="filters"><Field label="University"><select value={campus} onChange={e=>setCampus(e.target.value)}><option value="">All universities</option>{universities.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></Field><Field label="Search concerns"><input type="search" value={query} onChange={e=>setQuery(e.target.value)}/></Field></Card>{matches.length?matches.map(item=><CommunityCard key={item.id} item={item}/>):<Empty>No community concerns match.</Empty>}</div>;
 }
 export function Report({assisted=false}:{assisted?:boolean}){
-  const {draft,saveDraft,report,community}=useApp();
+  const {draft,saveDraft,report,community,shared}=useApp();
   const router=useRouter(); const params=useSearchParams();
   const [input,setInput]=useState<ReportInput>(()=>({title:'',description:'',university:'smu',campus:'Ga-Rankuwa',categories:[],confidential:false,collective:false,channel:assisted?'Walk-in':'Web',consent:false,...draft,...(params.get('mode')==='confidential'?{confidential:true}:{})}));
   const [result,setResult]=useState<Classification|null>(null);
@@ -82,7 +83,7 @@ export function Report({assisted=false}:{assisted?:boolean}){
   return <div className="stack chat">
     <PageTitle title={assisted?'Assisted reporting':'Report a concern'} description={assisted?'Record a fictional concern with the student’s consent.':'Describe the concern in your own words and review the suggested topics.'}/>
     <Card className="stack">
-      <Badge tone="neutral">Simulated prototype, no real AI model connected</Badge>
+      <Badge tone="neutral">{hasBackendConnection?'Suggestions from the Tharollo AI model (advisory), with a built-in fallback':'Simulated prototype, no real AI model connected'}</Badge>
       <div className="chat-message"><MessageSquareText size={16} className="inline mr-2"/>Hello! I’m Tharollo. How can I help you today?</div>
       {protectedCase
         ? <p className="muted">Type your description for confidential reporting.</p>
@@ -94,7 +95,7 @@ export function Report({assisted=false}:{assisted?:boolean}){
       {!assisted&&<Button type="button" variant="outline" onClick={()=>{saveDraft(input);setNotice('Draft saved in this browser.');}}>Save draft</Button>}
       <Button type="button" variant="quiet" onClick={()=>setGuidance(!guidance)}>{guidance?'Hide guidance':'Get guidance without reporting'}</Button></div>
       {guidance&&<div className="notice">You can contact your university’s student support office, Financial Aid, or SRC directly. <Link className="link" href="/#help">See support options</Link>.</div>}
-      {!assisted&&<details><summary>Simulated WhatsApp reporting channel (planned)</summary><p className="muted">Use the same fictional assistant to demonstrate a WhatsApp-style report. No message leaves this browser.</p><Button type="button" variant="outline" onClick={()=>{patch({channel:'Simulated WhatsApp'});setNotice('Simulated WhatsApp selected. Enter a fictional message above.');}}>Use simulated WhatsApp</Button></details>}
+      {!assisted&&<details><summary>Simulated WhatsApp reporting channel (planned)</summary><p className="muted">Preview how a WhatsApp-style report will work. No message leaves this device.</p><Button type="button" variant="outline" onClick={()=>{patch({channel:'Simulated WhatsApp'});setNotice('Simulated WhatsApp selected. Enter a fictional message above.');}}>Use simulated WhatsApp</Button></details>}
       {notice&&<p role="status" className="notice">{notice}</p>}
       {result&&<><div className="chat-message student">{classificationText}</div><div className="chat-message"><p>{result.pathway}</p><p>{result.question}</p></div></>}
     </Card>
@@ -105,13 +106,13 @@ export function Report({assisted=false}:{assisted?:boolean}){
       <Field label="Short title"><input required maxLength={100} value={input.title} onChange={e=>patch({title:e.target.value})}/></Field>
       <Field label="University"><select value={input.university} onChange={e=>patch({university:e.target.value,campus:''})}>{universities.map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></Field>
       <Field label="Campus"><select required value={input.campus} onChange={e=>patch({campus:e.target.value})}><option value="">Choose a campus</option>{campusNames(input.university,[input.campus, "Online or distance learning", "Other campus or study site"]).map(name=><option key={name}>{name}</option>)}</select></Field>
-      <p className="form-wide"><Link className="link" href="/universities" target="_blank" rel="noopener">Look up your university or campus (opens a new tab)</Link></p>
+      <p className="form-wide"><Link className="link" href="/universities" target="_blank" rel="noopener noreferrer">Look up your university or campus (opens a new tab)</Link></p>
       {assisted&&<Field label="Reporting channel"><select value={input.channel} onChange={e=>patch({channel:e.target.value})}>{['Walk-in','Meeting','Phone call','Paper form','Community engagement'].map(value=><option key={value}>{value}</option>)}</select></Field>}</div>
       <fieldset><legend className="label">Confirm or correct suggested topics</legend><div className="check-grid">{categories.map(category=><label className="checked" key={category}><input type="checkbox" checked={input.categories.includes(category)} onChange={e=>patch({categories:e.target.checked?[...input.categories,category]:input.categories.filter(c=>c!==category)})}/>{category}</label>)}</div></fieldset>
-      <Field label="Optional demo attachment (filename only)"><input type="file" accept=".pdf,.txt,.jpg,.png" onChange={e=>patch({attachment:e.target.files?.[0]?.name})}/></Field>
+      <Field label="Optional attachment"><input type="file" accept=".pdf,.txt,.jpg,.png" onChange={e=>patch({attachment:e.target.files?.[0]?.name})}/></Field>
       <label className="checked"><input type="checkbox" checked={protectedCase} disabled={requiresConfidential(input.categories)} onChange={e=>patch({confidential:e.target.checked})}/>Keep confidential</label>
-      {protectedCase?<div className="notice">Restricted to the reporting student and management demo role. For real urgent support, contact campus security or local emergency services. <Link className="link" href="/#help">Human assistance</Link></div>:<label className="checked"><input type="checkbox" checked={input.collective} onChange={e=>patch({collective:e.target.checked})}/>Create an anonymised community concern others can join</label>}
-      <label className="checked"><input type="checkbox" required checked={input.consent} onChange={e=>patch({consent:e.target.checked})}/>{assisted?'The student consented to this assisted fictional report.':'I consent to saving this fictional report in this browser.'}</label>
+      {protectedCase?<div className="notice">Visible only to you and the responsible university management team. For real urgent support, contact campus security or local emergency services. <Link className="link" href="/#help">Human assistance</Link></div>:<label className="checked"><input type="checkbox" checked={input.collective} onChange={e=>patch({collective:e.target.checked})}/>Create an anonymised community concern others can join</label>}
+      <label className="checked"><input type="checkbox" required checked={input.consent} onChange={e=>patch({consent:e.target.checked})}/>{assisted?'The student consented to this assisted fictional report.':(shared?'I consent to Tharollo storing this fictional report and sharing it with the responsible teams.':'I consent to saving this fictional report in this browser.')}</label>
       <Button type="submit" disabled={busy||!input.categories.length}>Submit concern</Button>
     </Card></form>}
   </div>;
@@ -127,7 +128,7 @@ export function StudentDetail({id}:{id:string}){
   const {cases,update}=useApp();const item=cases.find(c=>c.id===id);
   if(!item)return <Empty>This concern is unavailable in your workspace. <Link className="link" href="/student/concerns">Back to my concerns</Link></Empty>;
   return <div className="stack"><Link className="link" href="/student/concerns">← My concerns</Link><PageTitle title={item.title} description={item.id+' · '+universityName(item.university)}><Tone status={item.status}/></PageTitle>
-    <Card className="stack"><p>{item.description}</p><p><b>Responsible team:</b> {item.assignment?.owner??'Being assigned'} · <b>Expected response:</b> {dateLabel(item.assignment?.due)}</p>{item.confidential&&<Badge tone="neutral">Confidential</Badge>}{item.attachment&&<p>Demo attachment: {item.attachment}</p>}</Card>
+    <Card className="stack"><p>{item.description}</p><p><b>Responsible team:</b> {item.assignment?.owner??'Being assigned'} · <b>Expected response:</b> {dateLabel(item.assignment?.due)}</p>{item.confidential&&<Badge tone="neutral">Confidential</Badge>}{item.attachment&&<p>Attachment: {item.attachment}</p>}</Card>
     {item.status==='Resolution Proposed'&&<Card className="stack"><h2>Did the response resolve your concern?</h2><div className="actions"><Button onClick={()=>update(id,{status:'Resolved',text:'The student confirmed this resolution.'})}>Yes, it’s resolved</Button><Button variant="outline" onClick={()=>update(id,{status:'Reopened',text:'The student requested further assistance.'})}>I still need help</Button></div></Card>}
     <div className="section-grid"><Timeline item={item}/><Commitments item={item}/></div>
   </div>;
@@ -140,7 +141,7 @@ export function Notifications(){
 }
 export function Support(){
   return <div className="stack"><PageTitle title="Support and student rights" description="Find a human support pathway, including confidential assistance."/>
-    <div className="section-grid"><Card className="stack"><h2>Confidential assistance</h2><p>For safety, harassment, discrimination or wellbeing concerns, contact your campus specialist support team. Confidential demo reports are excluded from community listings and collaborator analytics.</p><Action href="/student/report?mode=confidential">Start confidential demo report</Action></Card>
+    <div className="section-grid"><Card className="stack"><h2>Confidential assistance</h2><p>For safety, harassment, discrimination or wellbeing concerns, contact your campus specialist support team. Confidential reports are excluded from community listings and collaborator analytics.</p><Action href="/student/report?mode=confidential">Start a confidential report</Action></Card>
     <Card className="stack"><h2>Talk to someone</h2><p>Contact your university’s student support office, SRC, Financial Aid, or Ombud through its official directory. For an immediate threat or medical emergency, use local emergency services or campus security.</p><Link className="link" href="/universities">Find your university or campus</Link></Card></div>
-    <Card><h2>Peaceful protest and student voice</h2><p>You can raise a concern, ask for human review and confirm whether the response helped. The demo never scores students or treats peaceful protest as a threat.</p></Card></div>;
+    <Card><h2>Peaceful protest and student voice</h2><p>You can raise a concern, ask for human review and confirm whether the response helped. Tharollo AI never scores students or treats peaceful protest as a threat.</p></Card></div>;
 }

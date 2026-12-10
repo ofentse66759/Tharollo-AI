@@ -1,6 +1,6 @@
 /* File: types/index.ts | Defines shared data types for reports, cases and workspaces. */
 export type Role = 'student' | 'src' | 'management' | 'sasria' | 'stakeholder' | 'admin';
-export type Provenance = 'Synthetic demo data' | 'Verified historical evidence' | 'Unverified/incomplete research record' | 'Planned functionality';
+export type Provenance = 'Sample data' | 'Verified historical evidence' | 'Unverified/incomplete research record' | 'Planned functionality';
 export type Status = 'Submitted' | 'Acknowledged' | 'Under Review' | 'Assigned' | 'Awaiting Stakeholder Response' | 'Intervention Proposed' | 'Action in Progress' | 'Resolution Proposed' | 'Resolved' | 'Escalated' | 'Reopened';
 export type Priority = 'Routine' | 'Priority review' | 'Urgent support';
 export interface User { id: string; name: string; role: Role; organisation?: string }
@@ -27,3 +27,8 @@ export interface Preferences { sla: number; notifications: boolean; largeText: b
 export interface DemoState { cases: Grievance[]; notifications: Notification[]; meetings: Meeting[]; nudges: string[]; preferences: Preferences }
 export interface ReportInput { title: string; description: string; university: string; campus: string; categories: string[]; confidential: boolean; collective: boolean; consent: boolean; channel: string; attachment?: string }
 export interface Classification { categories: string[]; stakeholders: string[]; pathway: string; question: string }
+export interface ModelScores { accuracy: number; macro_precision: number; macro_recall: number; macro_f1: number; training_f1: number; f1_gap: number }
+export interface ModelEvaluationReport { selected_model: string; encoder: string; method: string; comparison: Array<ModelScores & { model: string }>; folds: Array<ModelScores & { fold: number }>; limitations: string }
+export interface AssistantTurn { speaker: 'user' | 'assistant'; text: string }
+export interface AssistantReply { reply: string; links: Array<{ path: string; title: string }>; safety_support: boolean }
+export interface ResponseHistory { observations: number; median_reported_response_days: number | null; by_year: Array<{ year: number; observations: number; median_reported_response_days: number }>; limitations?: string }

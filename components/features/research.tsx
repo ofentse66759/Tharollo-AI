@@ -6,10 +6,27 @@ import { Bars, Donut } from '@/components/charts/case-charts';
 import { evidence, losses, universities } from '@/data/reference';
 import { useApp } from '@/hooks/use-app';
 import { exportCsv, parseCsv } from '@/lib/csv';
+import { hasBackendConnection } from '@/lib/runtime';
+import { services } from '@/services';
+import type { ModelEvaluationReport, ResponseHistory } from '@/types';
+type Remote<T>={state:'off'}|{state:'loading'}|{state:'ready';data:T}|{state:'error';message:string};
+/** Loads read-only data from the model service once; 'off' when no service is configured. */
+function useRemote<T>(load:()=>Promise<T|null>):Remote<T>{
+  const [value,setValue]=useState<Remote<T>>(hasBackendConnection?{state:'loading'}:{state:'off'});
+  useEffect(()=>{
+    if(!hasBackendConnection)return;
+    let live=true;
+    load().then(data=>{if(live)setValue(data?{state:'ready',data}:{state:'off'});}).catch((error:Error)=>{if(live)setValue({state:'error',message:error.message});});
+    return()=>{live=false;};
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- load is a stable service method
+  },[]);
+  return value;
+}
+const pct=(value:number)=>value.toFixed(1)+'%';
 const names=['Universities','Protest Events','Grievances','Property Damage','Stakeholder Responses','Source Evidence'] as const;
 type Section=typeof names[number];
 const definitions:Record<Section,string>={
-  Universities:'University, province and demo campus reference information.',
+  Universities:'University, province and campus reference information.',
   'Protest Events':'Sourced historical events or research leads, with approximate coverage.',
   Grievances:'Topics from sourced research examples. Live student reports are excluded.',
   'Property Damage':'Historical reported nominal amounts. Unknown values are retained as unknown.',
@@ -70,15 +87,42 @@ const questions=[
   'How can NLP and data analytics be integrated into an AI-driven framework to support student grievance classification, early intervention and collaborative resolution?',
   'How effective is the proposed framework in accurately classifying student grievances, supporting timely institutional responses and facilitating collaborative grievance resolution?',
 ];
+function ResponseTimeCard({history}:{history:Remote<ResponseHistory>}){
+  const title='Stakeholder response time and intervention coverage';
+  if(history.state==='loading')return <Card className="stack"><h2>{title}</h2><p className="muted" role="status">Loading historical response records…</p></Card>;
+  if(history.state==='error')return <Card className="stack"><h2>{title}</h2><p className="notice" role="status">{history.message} Historical response data is unavailable.</p></Card>;
+  if(history.state==='off'||!history.data.observations)return <Card className="stack"><h2>{title}</h2><Empty>Comparable verified records are insufficient for this metric.</Empty></Card>;
+  const {data}=history;
+  return <Card className="stack"><h2>{title}</h2><Badge tone="amber">Verified historical evidence, incomplete coverage</Badge>
+    <p><strong>{data.observations}</strong> quote-verified stakeholder responses with an explicitly reported delay. Median reported delay: <strong>{data.median_reported_response_days??'Unknown'} days</strong>. Most reported responses were same-day statements, so the median understates how long resolution took.</p>
+    {data.limitations&&<p className="muted">{data.limitations}</p>}</Card>;
+}
 export function Research(){
+  const history=useRemote(services.responseHistory);
   return <div className="stack"><PageTitle title="Research analytics" description="Target coverage is 2010–2026 across 26 South African public universities. The current corpus is incomplete."/>
     <Card className="stack"><h2>Data understanding</h2><Badge tone="amber">Unverified/incomplete research record</Badge><p>Source families include ACLED, SCAD, DHET, HEMIS, NSFAS, Sasria, academic research, news and university statements.</p><p>Preliminary inventory includes 3 academic documents (161 pages), 1,133 SCAD South African records, 17 candidate higher-education events needing verification, 7 contemporary observations across 5 institutions, 26 enrolment records and 11 selected DHET damage observations. This inventory does not represent national incidence.</p></Card>
     <Bars title="April 2016 reported loss by institution (R million)" data={losses.map(loss=>({name:loss.university,value:Math.round((loss.amount??0)/10000)/100}))}/>
-    <div className="section-grid">{['Grievance frequency and recurrence','Historical protest patterns','Institutional comparisons and damage per 1,000 enrolled students','Stakeholder response time and intervention coverage','Research resolution rates','Academic disruption'].map(title=><Card className="stack" key={title}><h2>{title}</h2><Empty>Comparable verified records are insufficient for this metric.</Empty></Card>)}</div>
+    {history.state==='ready'&&history.data.by_year.length>0&&<Bars title="Quote-verified stakeholder responses with a reported delay, by year" data={history.data.by_year.map(row=>({name:String(row.year),value:row.observations}))}/>}
+    <div className="section-grid"><ResponseTimeCard history={history}/>{['Grievance frequency and recurrence','Historical protest patterns','Institutional comparisons and damage per 1,000 enrolled students','Research resolution rates','Academic disruption'].map(title=><Card className="stack" key={title}><h2>{title}</h2><Empty>Comparable verified records are insufficient for this metric.</Empty></Card>)}</div>
     <Card className="stack"><h2>Research questions</h2><ol className="list-decimal pl-6 space-y-2">{questions.map(q=><li key={q}>{q}</li>)}</ol></Card></div>;
+}
+function EvaluationResults({report}:{report:ModelEvaluationReport}){
+  const selected=report.comparison.find(row=>report.selected_model.endsWith(row.model))??report.comparison[0];
+  const columns:Array<[string,keyof typeof selected]>=[['Accuracy','accuracy'],['Macro precision','macro_precision'],['Macro recall','macro_recall'],['Macro F1','macro_f1'],['Training F1','training_f1']];
+  return <>
+    <Card className="stack"><Badge tone="green">Implemented, advisory only</Badge><h2>{report.selected_model}</h2><p>Encoder: <code>{report.encoder}</code>. {report.method}</p><p className="muted">{report.limitations}</p></Card>
+    <Metrics items={[['Macro F1 (cross-validated)',pct(selected.macro_f1)],['Accuracy',pct(selected.accuracy)],['Macro recall',pct(selected.macro_recall)],['Train–test F1 gap',selected.f1_gap.toFixed(1)+' pp']]}/>
+    <Card><h2>Model comparison</h2><div className="table-wrap" tabIndex={0} aria-label="Model comparison"><table className="data-table"><thead><tr><th scope="col">Model</th>{columns.map(([label])=><th key={label} scope="col">{label}</th>)}<th scope="col">F1 gap (pp)</th></tr></thead>
+      <tbody>{report.comparison.map(row=><tr key={row.model}><td>{row.model}{row===selected?' (selected)':''}</td>{columns.map(([label,key])=><td key={label}>{pct(row[key] as number)}</td>)}<td>{row.f1_gap.toFixed(1)}</td></tr>)}</tbody></table></div></Card>
+    {report.folds.length>0&&<Bars title={'Macro F1 by outer fold: '+selected.model+' (%)'} data={report.folds.map(row=>({name:'Fold '+row.fold,value:Math.round(row.macro_f1*10)/10}))}/>}
+  </>;
 }
 export function ModelEvaluation(){
   const steps=['Data acquisition','Preprocessing','Named entity recognition','Multi-label classification','TF-IDF baseline','Semantic similarity','Historical case retrieval','Feature engineering','Held-out evaluation'];
-  return <div className="stack"><PageTitle title="NLP and model evaluation" description="Research-only pipeline. The reporting assistant uses demo rules."/><Card className="stack"><Badge tone="neutral">Planned functionality</Badge><h2>Planned pipeline</h2><ol className="list-decimal pl-6 space-y-1">{steps.map(step=><li key={step}>{step}</li>)}</ol><p>The SASRIA supplementary dataset remains offline for model work and testing. Imported research records do not populate student workflows.</p></Card>
+  const report=useRemote(services.modelEvaluation);
+  if(report.state==='ready')return <div className="stack"><PageTitle title="NLP and model evaluation" description="The reporting assistant suggests topics with this model. Students review and can correct every suggestion."/><EvaluationResults report={report.data}/></div>;
+  return <div className="stack"><PageTitle title="NLP and model evaluation" description="Research-only pipeline. The reporting assistant currently uses rule-based topic matching."/>
+    {report.state==='loading'&&<p className="muted" role="status">Loading model evaluation…</p>}
+    {report.state==='error'&&<p className="notice" role="status">{report.message} Showing the planned pipeline instead.</p>}<Card className="stack"><Badge tone="neutral">Planned functionality</Badge><h2>Planned pipeline</h2><ol className="list-decimal pl-6 space-y-1">{steps.map(step=><li key={step}>{step}</li>)}</ol><p>The SASRIA supplementary dataset remains offline for model work and testing. Imported research records do not populate student workflows.</p></Card>
     <Card><h2>Evaluation metrics</h2><div className="table-wrap"><table className="data-table"><thead><tr><th scope="col">Metric</th><th scope="col">Status</th></tr></thead><tbody>{['Accuracy','Precision','Recall','Macro F1','Confusion matrix','Retrieval precision','Retrieval recall'].map(metric=><tr key={metric}><td>{metric}</td><td>Not yet evaluated</td></tr>)}</tbody></table></div></Card></div>;
 }

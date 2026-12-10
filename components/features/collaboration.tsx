@@ -17,11 +17,11 @@ export function Collaboration(){
     event.preventDefault();if(!user)return;
     const form=event.currentTarget;const fields=new FormData(form);
     meeting({title:String(fields.get('title')).trim(),date:String(fields.get('date')),agenda:String(fields.get('agenda')).trim(),notes:'',role:user.role});
-    form.reset();setNotice('Meeting scheduled in this demo.');
+    form.reset();setNotice('Meeting scheduled.');
   }
   return <div className="stack">
     <div className="actions"><Button variant={panel==='cases'?'primary':'outline'} aria-pressed={panel==='cases'} onClick={()=>setPanel('cases')}>Case workspaces</Button><Button variant={panel==='meetings'?'primary':'outline'} aria-pressed={panel==='meetings'} onClick={()=>setPanel('meetings')}>Meetings and agendas</Button></div>
-    {panel==='cases'?<CaseQueue collaboration/>:<><PageTitle title="Meetings and agendas" description="Schedule demo meetings and record decisions with the authorised team."/>
+    {panel==='cases'?<CaseQueue collaboration/>:<><PageTitle title="Meetings and agendas" description="Schedule meetings and record decisions with the authorised team."/>
     {notice&&<p className="notice" role="status">{notice}</p>}
     <div className="section-grid"><Card className="stack"><h2>Schedule meeting</h2><form className="stack" onSubmit={schedule}><Field label="Meeting title"><input name="title" required maxLength={120}/></Field><Field label="Date"><input name="date" type="date" min={dateInput()} required/></Field><Field label="Agenda"><textarea name="agenda" required maxLength={1200}/></Field><Button>Schedule meeting</Button></form></Card>
     <section className="stack"><h2>Meeting records</h2>{meetings.length?meetings.map(item=><Card key={item.id} className="stack"><div className="row"><h3>{item.title}</h3><Badge tone="neutral">{dateLabel(item.date)}</Badge></div><p>{item.agenda}</p><form className="stack" onSubmit={e=>{e.preventDefault();noteMeeting(item.id,String(new FormData(e.currentTarget).get('notes')));setNotice('Meeting notes saved.');}}><Field label="Meeting notes"><textarea name="notes" defaultValue={item.notes} maxLength={1500}/></Field><Button variant="outline">Save notes</Button></form></Card>):<Empty>No meetings scheduled.</Empty>}</section></div></>}
@@ -31,7 +31,7 @@ export function Memorandum(){
   const {community}=useApp();const [selected,setSelected]=useState<string[]>([]);const [draft,setDraft]=useState('');const [approved,setApproved]=useState(false);const [preview,setPreview]=useState(false);
   function build(){
     const chosen=community.filter(c=>selected.includes(c.id));
-    const text=['SRC memorandum · Draft','Synthetic demo data','','Purpose: Request a collaborative review of unresolved campus concerns.','',...chosen.flatMap(c=>[c.id+' · '+c.title,universityName(c.university)+' · '+c.campus,c.participants.length+1+' affected · '+elapsedDays(c.created)+' days since first report','Previous response: '+(c.updates.at(-1)?.text??'No response recorded'),'Outstanding commitments: '+(c.commitments.filter(i=>i.state==='Promised').map(i=>i.description+' (due '+dateLabel(i.due)+')').join('; ')||'None recorded'),'Discussion: Confirm responsibility and agree a response date.','Requested action: Review the concern with the relevant stakeholders and report back.',''])].join('\n');
+    const text=['SRC memorandum · Draft','Sample data','','Purpose: Request a collaborative review of unresolved campus concerns.','',...chosen.flatMap(c=>[c.id+' · '+c.title,universityName(c.university)+' · '+c.campus,c.participants.length+1+' affected · '+elapsedDays(c.created)+' days since first report','Previous response: '+(c.updates.at(-1)?.text??'No response recorded'),'Outstanding commitments: '+(c.commitments.filter(i=>i.state==='Promised').map(i=>i.description+' (due '+dateLabel(i.due)+')').join('; ')||'None recorded'),'Discussion: Confirm responsibility and agree a response date.','Requested action: Review the concern with the relevant stakeholders and report back.',''])].join('\n');
     setDraft(text);setApproved(false);setPreview(false);
   }
   return <div className="stack"><PageTitle title="Digital memorandum" description="Consolidate community concerns into a draft for SRC review."/>

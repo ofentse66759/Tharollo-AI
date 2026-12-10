@@ -1,3 +1,4 @@
-/* File: app/(src)/error.tsx | Error screen for this route group. */
+/* File: app/(src)/error.tsx | Error screen for this route group (rendered inside the group's layout). */
 'use client';
-export { default } from '@/app/error';
+import { ErrorState } from '@/components/layout/states';
+export default function GroupError({reset}:{error:Error;reset:()=>void}){return <ErrorState reset={reset}/>;}

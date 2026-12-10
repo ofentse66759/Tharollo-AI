@@ -1,2 +1,3 @@
-/* File: app/loading.tsx | Loading screen for this route group. */
-export default function Loading(){return <main className="center-state" role="status">Loading workspace…</main>;}
+/* File: app/loading.tsx | Root loading screen. */
+import { LoadingState } from '@/components/layout/states';
+export default function Loading(){return <LoadingState/>;}
